@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePlanText } from "./planText";
+import { useProducts } from "@/i18n/useProducts";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, getPathname } from "@/i18n/navigation";
 import type { Plan } from "@/lib/types";
@@ -50,11 +52,13 @@ export default function PrintGuide({ slug }: { slug: string }) {
 function Doc({ plan, slug }: { plan: Plan; slug: string }) {
   const tr = useTranslations("guide.print");
   const fmtMin = useMinutes();
+  const products = useProducts();
   const tg = useTranslations("guide");
   const label = useLabels();
   const locale = useLocale();
-  // the generated steps and part names are English
-  const stepLang = locale === "en" ? undefined : "en";
+  // a generated string not translated yet is English
+  const text = usePlanText();
+  const english = locale !== "en" && !text.all(plan.steps.map((x) => x.title));
   const s = plan.spec;
   const t = totals(plan);
   const root = useRef<HTMLDivElement>(null);
@@ -94,7 +98,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
           <span>{tr("header")}</span>
         </header>
         <h1>{s.name}</h1>
-        <p className="pp-variant">{s.variant}</p>
+        <p className="pp-variant">{products.variant(s.slug, s.variant)}</p>
         <p className="pp-facts">
           {tr("facts", { time: fmtMin(s.minutes), people: s.people === 2 ? "two" : "one", steps: total, panels: t.panels, fittings: t.fittings })}
         </p>
@@ -126,7 +130,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
                 .map((p) => (
                   <li key={p.id}>
                     <b className="pp-label">{p.label}</b>
-                    <span lang={stepLang}>{p.name}</span>
+                    <span lang={text.lang(p.name)}>{text.t(p.name)}</span>
                     <em>{p.qty}&times;</em>
                   </li>
                 ))}
@@ -153,7 +157,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
         <footer className="pp-foot">
           <span>{tr("follow", { url })}</span>
           <span>
-            {stepLang && `${tg("stepsEnglish")} `}
+            {english && `${tg("stepsEnglish")} `}
             {tr("disclaimer")}
           </span>
         </footer>
@@ -187,7 +191,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
                   </div>
                   <Thumb id={id} plan={plan} mode={{ kind: "step", index: i }} w={520} h={360} className="ps-art" />
                   <p className="ps-title">
-                    <span lang={stepLang}>{st.title}</span>
+                    <span lang={text.lang(st.title)}>{text.t(st.title)}</span>
                     {st.repeat && st.repeat > 1 ? tr("repeat", { count: st.repeat }) : ""}
                   </p>
                 </article>
@@ -196,7 +200,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
           </div>
           <footer className="pp-foot">
             <span>
-              {s.name}, {s.variant}
+              {s.name}, {products.variant(s.slug, s.variant)}
             </span>
             <span>
               {p + 2} / {pages.length + 1}

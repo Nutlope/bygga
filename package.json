@@ -18,7 +18,9 @@
     "families": "node scripts/families.mjs",
     "i18n:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/check.ts",
     "test": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs --test 'tests/**/*.test.ts'",
-    "prebuild": "npm test"
+    "prebuild": "npm test",
+    "i18n:products": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/products.ts",
+    "i18n:steps": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/steps.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

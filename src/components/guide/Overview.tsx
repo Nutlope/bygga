@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePlanText } from "./planText";
 import { motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
 import Thumb from "../Thumb";
 import { ICheck, IClose } from "../art/Icons";
@@ -15,7 +16,7 @@ export default function Overview({ plan, current, doneUpTo, onPick, onClose }: {
   }, [onClose]);
   const t = useTranslations("guide.overview");
   // the generated steps are English: say so, so screen readers pronounce them right
-  const stepLang = useLocale() === "en" ? undefined : "en";
+  const text = usePlanText();
   const id = plan.spec.name + plan.spec.variant;
   return (
     <motion.div className="overlay-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
@@ -55,8 +56,8 @@ export default function Overview({ plan, current, doneUpTo, onPick, onClose }: {
                 </span>
               )}
               <Thumb id={id} plan={plan} mode={{ kind: "step", index: i }} w={260} h={190} className="page-thumb" />
-              <span className="page-title" lang={stepLang}>
-                {s.title}
+              <span className="page-title" lang={text.lang(s.title)}>
+                {text.t(s.title)}
               </span>
             </motion.button>
           ))}

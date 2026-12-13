@@ -56,3 +56,7 @@ next-env.d.ts
 
 # local agent sessions and worktrees
 .claude/
+
+# chunks handed to agents by npm run i18n:steps -- <locale> --export
+/scripts/i18n/work/
+

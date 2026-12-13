@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useProducts } from "@/i18n/useProducts";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, getPathname } from "@/i18n/navigation";
 import { motion } from "motion/react";
@@ -109,6 +110,7 @@ export default function DonePanel({ plan, slug, finish, onReview }: { plan: Plan
 function ShareCard({ plan, slug, stat, spent }: { plan: Plan; slug: string; stat: string; spent: number | null }) {
   const tr = useTranslations("guide.done.share");
   const fmtMin = useMinutes();
+  const products = useProducts();
   const locale = useLocale();
   const built = tr("cardBuilt");
   const tagline = tr("cardTagline", { host: "{host}" });
@@ -118,7 +120,7 @@ function ShareCard({ plan, slug, stat, spent }: { plan: Plan; slug: string; stat
     let alive = true;
     let url = "";
     const t = setTimeout(() => {
-      buildCard(plan, slug, stat, { built, tagline: (host) => tagline.replace("{host}", host) }).then((blob) => {
+      buildCard({ ...plan, spec: { ...plan.spec, variant: products.variant(plan.spec.slug, plan.spec.variant) } }, slug, stat, { built, tagline: (host) => tagline.replace("{host}", host) }).then((blob) => {
         if (!alive || !blob) return;
         url = URL.createObjectURL(blob);
         setCard({ blob, url });
@@ -129,7 +131,7 @@ function ShareCard({ plan, slug, stat, spent }: { plan: Plan; slug: string; stat
       clearTimeout(t);
       if (url) URL.revokeObjectURL(url);
     };
-  }, [plan, slug, stat, built, tagline]);
+  }, [plan, slug, stat, built, tagline, products]);
 
   const share = async () => {
     // scanned guides only exist in this browser, so the link carries the guide itself
@@ -178,12 +180,13 @@ function ShareCard({ plan, slug, stat, spent }: { plan: Plan; slug: string; stat
 /** Other pieces from the same family, or popular builds when there are none. */
 function NextUp({ plan }: { plan: Plan }) {
   const tr = useTranslations("guide.done");
-  const s = plan.spec;
+  const products = useProducts();
+  const s = products.spec(plan.spec);
   const picks = useMemo(() => {
     const own = (s.siblings ?? []).map((x) => ({ slug: x.slug, name: s.name, label: x.label }));
-    const more = POPULAR.filter((p) => p.name !== s.name).map((p) => ({ slug: p.slug, name: p.name, label: p.category }));
+    const more = POPULAR.filter((p) => p.name !== s.name).map((p) => ({ slug: p.slug, name: p.name, label: products.category(p.category) }));
     return [...own, ...more].slice(0, own.length ? Math.min(3, own.length) : 3);
-  }, [s]);
+  }, [s, products]);
   if (!picks.length) return null;
   return (
     <>

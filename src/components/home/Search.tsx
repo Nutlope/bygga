@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useProducts } from "@/i18n/useProducts";
 import { useRouter } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -210,12 +211,13 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
 
 function SuggestRow({ slug, name, variant, minutes, active, onPick, onHover }: { slug: string; name: string; variant: string; minutes: number; active: boolean; onPick: () => void; onHover: () => void }) {
   const t = useTranslations("home.search");
+  const products = useProducts();
   return (
     <li role="option" aria-selected={active} className={"suggest-row" + (active ? " active" : "")} onMouseDown={(e) => e.preventDefault()} onClick={onPick} onMouseEnter={onHover}>
       <Drawing name={slug} w={112} h={84} className="s-thumb" eager />
       <span className="s-text">
         <b>{name}</b>
-        <span>{variant}</span>
+        <span>{products.variant(slug, variant)}</span>
       </span>
       <span className="s-min">{t("minutes", { count: minutes })}</span>
     </li>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -49,6 +50,7 @@ const PAGE = 24;
 
 export function ProductCard({ e, i = 0 }: { e: CatalogEntry; i?: number }) {
   const t = useTranslations("home.catalog");
+  const products = useProducts();
   return (
     <motion.div layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, delay: Math.min(0.3, (i % 12) * 0.03), ease: [0.22, 1, 0.36, 1] }}>
       <Link href={`/build/${e.slug}`} className="pcard">
@@ -62,13 +64,13 @@ export function ProductCard({ e, i = 0 }: { e: CatalogEntry; i?: number }) {
               <IArrowRight size={17} />
             </span>
           </span>
-          <span className="pcard-variant">{e.variant}</span>
+          <span className="pcard-variant">{products.variant(e.slug, e.variant)}</span>
           <span className="pcard-meta">
             <span>
               <IClock size={15} /> {e.minutes < 60 ? t("minutes", { count: e.minutes }) : t("hours", { count: Math.round(e.minutes / 6) / 10 })}
             </span>
             <Dots value={e.difficulty} />
-            <span className="pcard-cat">{e.category}</span>
+            <span className="pcard-cat">{products.category(e.category)}</span>
           </span>
         </span>
       </Link>

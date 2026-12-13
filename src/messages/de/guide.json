@@ -197,7 +197,7 @@
     "depth": "{label}, {depth}\u00a0cm tief",
     "time": "Zeit",
     "people": "Personen",
-    "peopleCount": "{count, select, two {Zwei} other {Eine}}",
+    "peopleCount": "{count, select, two {2} other {1}}",
     "level": "Schwierigkeit",
     "levels": {
       "easy": "Leicht",

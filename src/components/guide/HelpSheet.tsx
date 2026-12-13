@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePlanText } from "./planText";
 import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
@@ -381,6 +382,7 @@ export default function HelpSheet({
 /** What an answer points at, drawn from this guide: the panel, the fitting, the step. */
 function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: number; shows: Show[]; onShow?: (ids: string[] | null) => void; onGoto?: (index: number) => void }) {
   const t = useTranslations("help.pics");
+  const text = usePlanText();
   const id = plan.spec.name + plan.spec.variant;
   return (
     <div className="msg-pics">
@@ -389,11 +391,11 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
           const st = plan.steps[x.index];
           const here = x.index === index;
           return (
-            <button key={"s" + x.index} className="pic step" disabled={here || !onGoto} onClick={() => onGoto?.(x.index)} aria-label={here ? t("thisStepLabel", { n: x.index + 1 }) : t("goTo", { n: x.index + 1, title: st.title })}>
+            <button key={"s" + x.index} className="pic step" disabled={here || !onGoto} onClick={() => onGoto?.(x.index)} aria-label={here ? t("thisStepLabel", { n: x.index + 1 }) : t("goTo", { n: x.index + 1, title: text.t(st.title) })}>
               <Thumb id={id} plan={plan} mode={{ kind: "step", index: x.index }} w={260} h={190} className="pic-thumb" />
               <span className="pic-cap">
                 <b>{here ? t("thisStep") : t("step", { n: x.index + 1 })}</b>
-                <span>{st.title}</span>
+                <span lang={text.lang(st.title)}>{text.t(st.title)}</span>
               </span>
             </button>
           );
@@ -405,7 +407,7 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
               <Thumb id={id} plan={plan} mode={{ kind: "part", ref: p.id }} w={260} h={190} className="pic-thumb" />
               <figcaption className="pic-cap">
                 <b>
-                  <span className="letter sm">{p.label}</span> {p.name}
+                  <span className="letter sm">{p.label}</span> <span lang={text.lang(p.name)}>{text.t(p.name)}</span>
                 </b>
                 <span>{t("inBox", { count: p.qty })}</span>
               </figcaption>
@@ -419,7 +421,7 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
               <HwArt kind={h.kind} len={h.len} dia={h.dia} fit={76} />
             </span>
             <figcaption className="pic-cap">
-              <b>{h.notIncluded ? (h.kind === "plug" ? t("wallPlug") : t("wallScrew")) : h.name}</b>
+              <b>{h.notIncluded ? (h.kind === "plug" ? t("wallPlug") : t("wallScrew")) : text.t(h.name)}</b>
               <span>{h.notIncluded ? t("notInBox") : [h.spec, t("inBox", { count: h.qty })].filter(Boolean).join(", ")}</span>
             </figcaption>
           </figure>

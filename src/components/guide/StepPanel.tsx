@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePlanText } from "./planText";
 import { AnimatePresence, motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { Plan, WarnId } from "@/lib/types";
 import { stepContents, tipFor } from "@/lib/plan/contents";
 import { HwArt } from "../art/Hardware";
@@ -38,8 +39,8 @@ export default function StepPanel({
   const t = useTranslations("guide.step");
   const tg = useTranslations("guide");
   const label = useLabels();
-  // the generated steps, part names and tips are English: say so, so screen readers pronounce them right
-  const stepLang = useLocale() === "en" ? undefined : "en";
+  // a generated string not translated yet is English: say so, so screen readers pronounce it right
+  const text = usePlanText();
   const s = plan.steps[index];
   const c = stepContents(plan, index);
   const last = index === plan.steps.length - 1;
@@ -81,12 +82,12 @@ export default function StepPanel({
                 <IClock size={14} /> {left < 60 ? t("minLeft", { n: left }) : t("hLeft", { n: Math.round(left / 6) / 10 })}
               </span>
             </div>
-            <h2 className="step-title" lang={stepLang}>
-              {s.title}
+            <h2 className="step-title" lang={text.lang(s.title)}>
+              {text.t(s.title)}
             </h2>
             {s.detail && (
-              <p className="sub" lang={stepLang}>
-                {s.detail}
+              <p className="sub" lang={text.lang(s.detail)}>
+                {text.t(s.detail)}
               </p>
             )}
           </header>
@@ -116,8 +117,8 @@ export default function StepPanel({
                   <li key={type.id} onMouseEnter={() => onHover([type.id])} onMouseLeave={() => onHover(null)}>
                     <Thumb id={id} plan={plan} mode={{ kind: "part", ref: type.id }} w={96} h={68} className="need-thumb" />
                     <span className="letter sm">{type.label}</span>
-                    <span className="need-name" lang={stepLang}>
-                      {type.name}
+                    <span className="need-name" lang={text.lang(type.name)}>
+                      {text.t(type.name)}
                     </span>
                     <span className="need-qty">{count}&times;</span>
                   </li>
@@ -160,7 +161,7 @@ export default function StepPanel({
           {tip && (
             <div className="callout tip">
               <ISparkle size={18} />
-              <span lang={stepLang}>{tip}</span>
+              <span lang={text.lang(tip)}>{text.t(tip)}</span>
             </div>
           )}
 
@@ -177,7 +178,7 @@ export default function StepPanel({
                 <Thumb id={id} plan={plan} mode={{ kind: "step", index: index + 1 }} w={150} h={110} className="upnext-thumb" />
                 <span className="upnext-text">
                   <b>{index + 2}</b>
-                  <span lang={stepLang}>{next.title}</span>
+                  <span lang={text.lang(next.title)}>{text.t(next.title)}</span>
                 </span>
                 <IArrowRight size={18} />
               </span>

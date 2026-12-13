@@ -1,6 +1,8 @@
 "use client";
 
 import { useFormatter, useLocale, useTranslations } from "next-intl";
+import { usePlanText } from "./planText";
+import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { useMinutes } from "@/i18n/useMinutes";
 import { spellOut } from "@/lib/shorthand";
@@ -38,7 +40,9 @@ export default function CoverPanel({
   const tc = useTranslations("catalog.tools");
   const format = useFormatter();
   const locale = useLocale();
-  const s = plan.spec;
+  const products = useProducts();
+  const text = usePlanText();
+  const s = products.spec(plan.spec);
   const t = totals(plan);
   const resumable = resume && (resume.phase !== "cover" || resume.step > 0) && resume.phase !== "done";
   const official = `https://www.ikea.com/search/?q=${encodeURIComponent(s.name)}`;
@@ -47,7 +51,7 @@ export default function CoverPanel({
     <div className="pane cover">
       <div className="pane-scroll">
         <header className="pane-head">
-          <p className="eyebrow">{s.brand ? `${s.brand}, ${s.category.toLowerCase()}` : s.category}</p>
+          <p className="eyebrow">{s.brand ? `${s.brand}, ${locale === "en" ? s.category.toLowerCase() : s.category}` : s.category}</p>
           <h1 className="product-name">{s.name}</h1>
           <p className="product-variant">{s.variant}</p>
           {built && (
@@ -89,10 +93,12 @@ export default function CoverPanel({
             <dd>{tr("peopleCount", { count: s.people === 2 ? "two" : "one" })}</dd>
           </div>
           <div>
-            <dt>
-              <Dots value={s.difficulty} /> {tr("level")}
-            </dt>
-            <dd>{tr(`levels.${LEVELS[s.difficulty]}`)}</dd>
+            {/* the dots are the value, so the tile stays two lines in every language; the word is for hover and screen readers */}
+            <dt>{tr("level")}</dt>
+            <dd className="level" title={tr(`levels.${LEVELS[s.difficulty]}`)}>
+              <Dots value={s.difficulty} />
+              <span className="sr-only">{tr(`levels.${LEVELS[s.difficulty]}`)}</span>
+            </dd>
           </div>
         </dl>
 
@@ -131,7 +137,7 @@ export default function CoverPanel({
               <span className="prep-ico">
                 <ISparkle size={18} />
               </span>
-              <span lang={locale === "en" ? undefined : "en"}>{w}</span>
+              <span lang={text.lang(w)}>{text.t(w)}</span>
             </li>
           ))}
         </ul>
@@ -188,7 +194,7 @@ export default function CoverPanel({
             <IPrint size={15} /> {tr("print")}
           </Link>
         </div>
-        {locale !== "en" && <p className="cover-note">{tg("stepsEnglish")}</p>}
+        {locale !== "en" && !text.all(plan.steps.map((x) => x.title)) && <p className="cover-note">{tg("stepsEnglish")}</p>}
         <p className="cover-note">{tr("note")}</p>
       </div>
       <div className="pane-foot">

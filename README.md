@@ -34,13 +34,15 @@ The interface speaks English (the default, at `/`) and German (at `/de`), with [
 - Strings live in `src/messages/<locale>/<area>.json`. English is the source: `npm run i18n:check` and the type check fail when another language misses a key or changes a `{placeholder}`.
 - Add a language: add its code to `src/i18n/routing.ts`, copy `src/messages/en` to `src/messages/<code>`, translate it and register the files in `src/i18n/messages.ts`.
 - The privacy page stays English in every language (`ENGLISH_ONLY` in `src/i18n/routing.ts`): `/de/privacy` sends the visitor to `/privacy`.
-- Not translated yet: the generated assembly steps (`src/lib/plan`) and the voice, which only speaks English (Kokoro has no voice for most languages). The help chat answers in the visitor's language.
+- Product names come from IKEA's own listings in each market: `npm run ikea:fetch -- --market de && npm run i18n:products -- de` writes `src/data/i18n/de.ts`. Where IKEA has no clean name, `scripts/i18n/glossary/de.json` gives one in IKEA's wording. The search finds products by these names in every language.
+- The generated guides stay English in `src/lib/plan`. Their strings are translated into catalogs, one per product family plus `common.json`, in `src/data/i18n/steps/<locale>/`, each string under a short hash of its English text. `npm run i18n:steps -- de` shows how much is done, `--show billy` lists a catalog in both languages, and `--translate` fills the gaps (needs `TOGETHER_API_KEY`). A string without a translation shows in English, so a change to the generator never blocks a build.
+- The catalogs are flat JSON, the format translation platforms such as Crowdin read. The English source catalogs live in `src/data/i18n/steps/en/`, so Crowdin's GitHub integration can work on the repo as it is; the platform writes each language next to them under the same file names. After changing the generator, `npm run i18n:steps -- de --sources` brings them up to date (`npm test` reports when they are behind).
+- The voice only speaks English (Kokoro has no voice for most languages). The help chat answers in the visitor's language.
 
 ## Roadmap
 
 - [ ] teach the generator the last odd shapes in `scripts/ikea/skips.ts`: three-cornered shelves, corner combinations, PAX widths that don't split into frames
 - [ ] give the voice more languages than English
-- [ ] translate the generated assembly steps, not just the interface
 - [ ] test the manual scanner (`NEXT_PUBLIC_SCAN=1`) on a stack of real manuals and bring it back
 - We don't mirror IKEA's PDF manuals, on purpose. Every guide is generated, and each cover links to the official manual on ikea.com.
 

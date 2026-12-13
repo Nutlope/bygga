@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useTranslations } from "next-intl";
@@ -16,6 +17,7 @@ const HOLD = 3200;
 /** A manual page that keeps building furniture by itself. Tabs pick what it builds. */
 export default function HeroStage() {
   const t = useTranslations("home.hero");
+  const products = useProducts();
   const [i, setI] = useState(0);
   const plans = useMemo(() => SHOW.map((s) => buildPlan(catalogSpec(s)!)), []);
   const plan = plans[i];
@@ -51,7 +53,7 @@ export default function HeroStage() {
           <AnimatePresence mode="wait">
             <motion.div key={i} className="hero-cap-text" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>
               <b>{plan.spec.name}</b>
-              <span>{t("caption", { variant: plan.spec.variant, count: plan.steps.length })}</span>
+              <span>{t("caption", { variant: products.variant(plan.spec.slug, plan.spec.variant), count: plan.steps.length })}</span>
             </motion.div>
           </AnimatePresence>
           <Link href={`/build/${SHOW[i]}`} className="hero-go">

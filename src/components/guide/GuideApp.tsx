@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { usePlanText } from "./planText";
+import { useProducts } from "@/i18n/useProducts";
 import { Link, useRouter } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useLocale, useTranslations } from "next-intl";
@@ -346,6 +348,8 @@ function NotFound({
 /* ------------------------------------------------------------------ */
 
 function Guide({ plan, slug, via, ai, startStep, onOwnSteps }: { plan: Plan; slug: string; via: Via; ai: boolean; startStep?: number; onOwnSteps?: { text: string; act: () => void } }) {
+  const products = useProducts();
+  const text = usePlanText();
   const tg = useTranslations("guide");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -767,8 +771,8 @@ function Guide({ plan, slug, via, ai, startStep, onOwnSteps }: { plan: Plan; slu
         ? tg("docTitle.step", { n: step + 1, total: steps.length, name: s.name })
         : phase === "done"
           ? tg("docTitle.built", { name: s.name })
-          : tg("meta.title", { name: `${s.name} ${s.variant.toLowerCase()}` });
-  }, [phase, step, steps.length, plan.spec, tg]);
+          : tg("meta.title", { name: products.title(s.name, products.variant(s.slug, s.variant)) });
+  }, [phase, step, steps.length, plan.spec, tg, products]);
 
   const mode: StageMode = useMemo(() => {
     if (phase === "cover") return introPlayed || resume ? { kind: "assembled", turntable: true, dims: true } : { kind: "intro", dims: true };
@@ -794,7 +798,7 @@ function Guide({ plan, slug, via, ai, startStep, onOwnSteps }: { plan: Plan; slu
         </Link>
         <div className="tb-title">
           <b>{plan.spec.name}</b>
-          <span>{plan.spec.variant}</span>
+          <span>{products.variant(plan.spec.slug, plan.spec.variant)}</span>
         </div>
         <Stepper phase={phase} step={step} total={steps.length} reached={reached} onJump={jump} />
         <div className="tb-actions">
@@ -1048,7 +1052,7 @@ function Guide({ plan, slug, via, ai, startStep, onOwnSteps }: { plan: Plan; slu
 
       {phase === "done" && <Confetti />}
       <p className="sr-only" aria-live="polite">
-        {phase === "steps" ? tg("sr.step", { n: step + 1, total: steps.length, title: cur?.title ?? "", detail: cur?.detail ?? "" }) : phase === "done" ? tg("sr.built", { name: plan.spec.name }) : ""}
+        {phase === "steps" ? tg("sr.step", { n: step + 1, total: steps.length, title: cur ? text.t(cur.title) : "", detail: cur?.detail ? text.t(cur.detail) : "" }) : phase === "done" ? tg("sr.built", { name: plan.spec.name }) : ""}
       </p>
 
       <AnimatePresence>

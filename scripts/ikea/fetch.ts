@@ -4,6 +4,7 @@
  *   npm run ikea:fetch                  fetch what is not cached yet, then write facts.json
  *   npm run ikea:fetch -- --us          also read the US product sitemaps (extra names for the names index)
  *   npm run ikea:fetch -- --market us   the US range instead, into facts-us.json, for products the UK doesn't sell
+ *   npm run ikea:fetch -- --market de   the German range, into facts-de.json, for IKEA's German product types (npm run i18n:products)
  *
  * Every raw response is cached under scripts/ikea/cache/, so a re-run never refetches. The cache, facts.json and
  * facts-us.json are git ignored: IKEA's listings are not ours to republish, only the catalog rows built from them ship.
@@ -22,14 +23,16 @@ const GAP_MS = 600;
 
 const args = process.argv.slice(2);
 const withUs = args.includes("--us");
-/** Which IKEA range: the UK one (gb) by default, or the US one, kept apart in facts-us.json. */
+/** Which IKEA range: the UK one (gb) by default, or another one, kept apart in facts-<market>.json. */
 const market = args.includes("--market") ? args[args.indexOf("--market") + 1] : "gb";
-if (market !== "gb" && market !== "us") throw new Error(`unknown market ${market}`);
-const LIST = `https://sik.search.blue.cdtapps.com/${market}/en/product-list-page/more-products`;
-const FACTS = path.join(DIR, market === "us" ? "facts-us.json" : "facts.json");
-const LANG = market === "us" ? "en-US" : "en-GB";
-/** Cached responses of the US range start with its market, so they never mix with the UK ones. */
-const PREFIX = market === "us" ? "us-" : "";
+/** Each market's listing language and Accept-Language. */
+const MARKETS: Record<string, { lang: string; accept: string }> = { gb: { lang: "en", accept: "en-GB" }, us: { lang: "en", accept: "en-US" }, de: { lang: "de", accept: "de-DE" } };
+if (!MARKETS[market]) throw new Error(`unknown market ${market}`);
+const LIST = `https://sik.search.blue.cdtapps.com/${market}/${MARKETS[market].lang}/product-list-page/more-products`;
+const FACTS = path.join(DIR, market === "gb" ? "facts.json" : `facts-${market}.json`);
+const LANG = MARKETS[market].accept;
+/** Cached responses of another range start with its market, so they never mix with the UK ones. */
+const PREFIX = market === "gb" ? "" : `${market}-`;
 
 let last = 0;
 /** Fetch once and cache on disk. `keep` can shrink what is cached (the US sitemaps are mostly image links). */
@@ -56,10 +59,10 @@ async function get(url: string, file: string, accept = "application/json", keep 
 
 /**
  * Top level category keys, read from the GB "all products" page. IKEA's category keys are the same in every market,
- * so the US range is read by the keys the UK facts already hold, without reading any page.
+ * so another range is read by the keys the UK facts already hold, without reading any page (or the page, without them).
  */
 async function categories(): Promise<string[]> {
-  if (market === "us") {
+  if (market !== "gb" && existsSync(path.join(DIR, "facts.json"))) {
     const gb: Fact[] = JSON.parse(readFileSync(path.join(DIR, "facts.json"), "utf8")).products;
     return [...new Set(gb.map((f) => f.cats[0]).filter((k): k is string => !!k))];
   }
@@ -99,7 +102,7 @@ async function main() {
     }
   }
   const facts = [...new Set(byItem.values())];
-  writeFileSync(FACTS, JSON.stringify({ source: `ikea.com/${market}/en`, market, fetched: new Date().toISOString().slice(0, 10), products: facts }).replace(/\},\{/g, "},\n{"));
+  writeFileSync(FACTS, JSON.stringify({ source: `ikea.com/${market}/${MARKETS[market].lang}`, market, fetched: new Date().toISOString().slice(0, 10), products: facts }).replace(/\},\{/g, "},\n{"));
   console.log(`${facts.length} products, ${facts.reduce((s, f) => s + f.items.length, 0)} article numbers`);
   if (withUs) console.log(`${(await usPages()).length} US product pages`);
 }

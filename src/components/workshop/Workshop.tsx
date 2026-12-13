@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { useFormatter, useTranslations } from "next-intl";
@@ -25,6 +26,8 @@ interface Row {
 }
 
 type T = ReturnType<typeof useTranslations<"workshop">>;
+/** One of our categories in the visitor's language. */
+type Cat = (category: string) => string;
 
 function fmtTime(t: T, min: number) {
   if (min < 60) return t("time.minutes", { m: min });
@@ -263,6 +266,7 @@ function Showroom({ rows }: { rows: Row[] }) {
 
 function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
   const t = useTranslations("workshop");
+  const products = useProducts();
   const p = r.p;
   const pct = p.phase === "steps" ? p.step / Math.max(1, p.steps) : p.phase === "parts" ? 0.06 : 0.03;
   const href = `/build/${p.slug}${p.spec ? `?q=${encodeURIComponent(p.spec.name)}` : ""}`;
@@ -273,7 +277,7 @@ function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
         {r.spec.source === "catalog" ? <Drawing name={p.slug} w={150} h={112} className="going-thumb" /> : <Thumb id={"go-" + p.slug} plan={r.plan} mode={{ kind: "assembled" }} w={150} h={112} className="going-thumb" />}
         <span className="going-text">
           <b>{r.spec.name}</b>
-          <span>{r.spec.variant}</span>
+          <span>{products.variant(p.slug, r.spec.variant)}</span>
         </span>
         <span className="going-progress">
           <span className="going-status">{status}</span>
@@ -294,6 +298,7 @@ function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
 
 function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
   const t = useTranslations("workshop");
+  const products = useProducts();
   const format = useFormatter();
   const p = r.p;
   const when = new Date(p.builtAt ?? p.doneAt ?? p.updatedAt);
@@ -304,7 +309,7 @@ function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
         {r.spec.source === "catalog" ? <Drawing name={p.slug} w={360} h={270} className="built-thumb" /> : <Thumb id={"bt-" + p.slug} plan={r.plan} mode={{ kind: "assembled" }} w={360} h={270} className="built-thumb" />}
         <span className="built-text">
           <b>{r.spec.name}</b>
-          <span>{r.spec.variant}</span>
+          <span>{products.variant(p.slug, r.spec.variant)}</span>
           <span className="built-meta">
             <span>
               <ICheck size={14} strokeWidth={2.4} /> {format.dateTime(when, { day: "numeric", month: "short" })}
@@ -329,11 +334,11 @@ function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
 // times come from the catalog, so they can't drift from the guides
 const STARTERS = [
   { slug: "lack-side-table", note: (t: T, s: ProductSpec) => t("starters.first", { time: fmtTime(t, s.minutes) }) },
-  { slug: "kallax-2x2", note: (t: T, s: ProductSpec) => t("starters.other", { category: s.category, time: fmtTime(t, s.minutes) }) },
-  { slug: "malm-3-drawers", note: (t: T, s: ProductSpec) => t("starters.other", { category: s.category, time: fmtTime(t, s.minutes) }) },
+  { slug: "kallax-2x2", note: (t: T, s: ProductSpec, category: Cat) => t("starters.other", { category: category(s.category), time: fmtTime(t, s.minutes) }) },
+  { slug: "malm-3-drawers", note: (t: T, s: ProductSpec, category: Cat) => t("starters.other", { category: category(s.category), time: fmtTime(t, s.minutes) }) },
 ].flatMap(({ slug, note }) => {
   const s = catalogSpec(slug);
-  return s ? [{ slug, name: s.name, note: (t: T) => note(t, s) }] : [];
+  return s ? [{ slug, name: s.name, note: (t: T, category: Cat) => note(t, s, category) }] : [];
 });
 
 function EmptyFloor({ note }: { note: string }) {
@@ -358,6 +363,7 @@ function EmptyFloor({ note }: { note: string }) {
 
 function Empty() {
   const t = useTranslations("workshop");
+  const products = useProducts();
   return (
     <div className="ws-empty">
       <EmptyFloor note={t("empty.floor")} />
@@ -368,7 +374,7 @@ function Empty() {
           {STARTERS.map((s) => (
             <Link key={s.slug} href={`/build/${s.slug}`} className="starter">
               <b>{s.name}</b>
-              <span>{s.note(t)}</span>
+              <span>{s.note(t, products.category)}</span>
               <IArrowRight size={16} />
             </Link>
           ))}

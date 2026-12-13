@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePlanText } from "./planText";
 import { motion } from "motion/react";
 import { useTranslations } from "next-intl";
 import type { Plan, ToolId } from "@/lib/types";
@@ -16,6 +17,7 @@ import { playTick } from "./sound";
 export default function ToolsPanel({ plan, onNext, onBack }: { plan: Plan; onNext: (have: ToolId[]) => void; onBack: () => void }) {
   const tr = useTranslations("guide.tools");
   const tc = useTranslations("catalog.tools");
+  const text = usePlanText();
   const required = plan.tools.filter((t) => !t.optional);
   const optional = plan.tools.filter((t) => t.optional);
   const [flipped, setFlipped] = useState<ToolId | null>(null);
@@ -60,7 +62,7 @@ export default function ToolsPanel({ plan, onNext, onBack }: { plan: Plan; onNex
               <ToolArt id={id} size={small ? 58 : 84} />
             </span>
             <span className="tname">{info.name}</span>
-            <span className="thint">{t.why ?? info.hint}</span>
+            <span className="thint" lang={text.lang(t.why)}>{t.why ? text.t(t.why) : info.hint}</span>
             {t.included && <span className="tbadge">{tr("inBox")}</span>}
             <motion.span className="tcheck" initial={false} animate={{ scale: on ? 1 : 0, opacity: on ? 1 : 0 }} transition={{ type: "spring", stiffness: 600, damping: 22 }}>
               <ICheck size={16} strokeWidth={3} />

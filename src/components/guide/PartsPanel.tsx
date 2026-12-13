@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { usePlanText } from "./planText";
 import { AnimatePresence, motion } from "motion/react";
-import { useLocale, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
 import { HwArt, canActualSize } from "../art/Hardware";
 import { IAlert, IArrowLeft, IArrowRight, ICheck, IClose, IRuler } from "../art/Icons";
@@ -36,7 +37,7 @@ export default function PartsPanel({
   const t = useTranslations("guide.parts");
   const label = useLabels();
   // part names come from the generated plan, which is English
-  const partLang = useLocale() === "en" ? undefined : "en";
+  const text = usePlanText();
   const panels = plan.parts.filter((p) => !p.extra);
   const hw = plan.hardware.filter((h) => !h.notIncluded);
   const extra = plan.hardware.filter((h) => h.notIncluded);
@@ -131,7 +132,7 @@ export default function PartsPanel({
                 <Thumb id={plan.spec.name + plan.spec.variant} plan={plan} mode={{ kind: "part", ref: p.id }} w={120} h={84} className="pthumb" />
                 <span className="letter sm">{p.label}</span>
                 <span className="ptext">
-                  <b lang={partLang}>{p.name}</b>
+                  <b lang={text.lang(p.name)}>{text.t(p.name)}</b>
                   <span>{dims(p.size)}</span>
                 </span>
               </>,
