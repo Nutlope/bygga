@@ -16,7 +16,9 @@
     "ikea:build": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/ikea/build.ts",
     "ikea:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/ikea/check.ts",
     "families": "node scripts/families.mjs",
-    "i18n:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/check.ts"
+    "i18n:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/check.ts",
+    "test": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs --test 'tests/**/*.test.ts'",
+    "prebuild": "npm test"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",

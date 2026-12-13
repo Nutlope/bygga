@@ -24,7 +24,7 @@
 5. Try the AI parts: `cp .env.example .env.local`, set `TOGETHER_API_KEY`, then paste `bygga-dev-mock-key-000000` into the app's key box. The server swaps in your `TOGETHER_API_KEY`, and only `npm run dev` accepts the mock key.
 6. Replay the listening tests after touching the voice: `npm run voice:check`
 7. Rebuild the catalog when IKEA's listings change: `npm run ikea:fetch && npm run ikea:build && npm run ikea:check`
-8. Check the translations after touching any copy: `npm run i18n:check`
+8. Run the tests (translations included) after touching any copy: `npm test`. `npm run build` runs them first and stops when one fails.
 9. Before pushing: `npm run lint && npm run build`
 
 ## Languages
@@ -33,6 +33,7 @@ The interface speaks English (the default, at `/`) and German (at `/de`), with [
 
 - Strings live in `src/messages/<locale>/<area>.json`. English is the source: `npm run i18n:check` and the type check fail when another language misses a key or changes a `{placeholder}`.
 - Add a language: add its code to `src/i18n/routing.ts`, copy `src/messages/en` to `src/messages/<code>`, translate it and register the files in `src/i18n/messages.ts`.
+- The privacy page stays English in every language (`ENGLISH_ONLY` in `src/i18n/routing.ts`): `/de/privacy` sends the visitor to `/privacy`.
 - Not translated yet: the generated assembly steps (`src/lib/plan`) and the voice, which only speaks English (Kokoro has no voice for most languages). The help chat answers in the visitor's language.
 
 ## Roadmap
