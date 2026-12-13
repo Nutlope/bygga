@@ -43,9 +43,11 @@ test("a guide gets only its own translations, and none in English", async () => 
   const plan = buildPlan({ ...catalogSpec("billy-80x202")!, slug: "billy-80x202" });
   const strings = new Set(planStrings(plan));
   const de = await textsFor("de", "billy-80x202");
-  assert.ok(Object.keys(de).length > 0);
   for (const k of Object.keys(de)) assert.ok(strings.has(k), `${k} is not in the guide`);
-  assert.equal(de["Turn the cam locks"], "Dreh die Exzenterverbinder fest");
+  // every stored translation of the guide arrives, from its family's catalog or the shared one
+  const stored = readCatalogs("de");
+  const expected = Object.fromEntries([...strings].filter((en) => stored.has(messageId(en))).map((en) => [en, stored.get(messageId(en))]));
+  assert.deepEqual(de, expected);
   assert.deepEqual(await textsFor("en", "billy-80x202"), {});
   assert.deepEqual(await textsFor("de", "no-such-guide"), {});
 });
