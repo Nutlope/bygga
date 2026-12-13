@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
 import { HwArt, canActualSize } from "../art/Hardware";
 import { IAlert, IArrowLeft, IArrowRight, ICheck, IClose, IRuler } from "../art/Icons";
@@ -9,6 +10,7 @@ import Thumb from "../Thumb";
 import { haptic } from "./hooks";
 import { playTick } from "./sound";
 import { getPref, setPref } from "@/lib/store";
+import { useLabels } from "./labels";
 
 /**
  * Parts are an exception check too: tap only what is missing.
@@ -31,6 +33,10 @@ export default function PartsPanel({
   onHover: (ids: string[] | null) => void;
   onMissingHelp: () => void;
 }) {
+  const t = useTranslations("guide.parts");
+  const label = useLabels();
+  // part names come from the generated plan, which is English
+  const partLang = useLocale() === "en" ? undefined : "en";
   const panels = plan.parts.filter((p) => !p.extra);
   const hw = plan.hardware.filter((h) => !h.notIncluded);
   const extra = plan.hardware.filter((h) => h.notIncluded);
@@ -78,7 +84,7 @@ export default function PartsPanel({
         onFocus={() => onHover([id])}
         onBlur={() => onHover(null)}
         aria-pressed={miss}
-        aria-label={`${miss ? "Marked missing" : "Mark missing"}`}
+        aria-label={miss ? t("markedMissing") : t("markMissing")}
         initial={{ opacity: 0, x: 12 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ delay: Math.min(0.5, 0.03 * i), duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -89,7 +95,7 @@ export default function PartsPanel({
           <AnimatePresence mode="popLayout" initial={false}>
             {miss ? (
               <motion.span key="m" className="pmiss" initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }}>
-                Missing
+                {t("missing")}
               </motion.span>
             ) : good ? (
               <motion.span key="o" className="pok" initial={{ scale: 0 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 600, damping: 20 }}>
@@ -108,13 +114,13 @@ export default function PartsPanel({
     <div className="pane">
       <div className="pane-scroll">
         <header className="pane-head">
-          <p className="eyebrow">Unpack</p>
-          <h2>Check the box</h2>
-          <p className="sub">Lay everything out like the drawing. Tap anything that&apos;s missing.</p>
+          <p className="eyebrow">{t("eyebrow")}</p>
+          <h2>{t("title")}</h2>
+          <p className="sub">{t("sub")}</p>
         </header>
 
         <h3 className="section-title">
-          Panels <span className="count-pill">{panels.reduce((s, p) => s + p.qty, 0)}</span>
+          {t("panels")} <span className="count-pill">{panels.reduce((s, p) => s + p.qty, 0)}</span>
         </h3>
         <div className="plist">
           {panels.map((p, i) =>
@@ -125,7 +131,7 @@ export default function PartsPanel({
                 <Thumb id={plan.spec.name + plan.spec.variant} plan={plan} mode={{ kind: "part", ref: p.id }} w={120} h={84} className="pthumb" />
                 <span className="letter sm">{p.label}</span>
                 <span className="ptext">
-                  <b>{p.name}</b>
+                  <b lang={partLang}>{p.name}</b>
                   <span>{dims(p.size)}</span>
                 </span>
               </>,
@@ -135,16 +141,16 @@ export default function PartsPanel({
         </div>
 
         <h3 className="section-title">
-          Hardware <span className="count-pill">{hw.reduce((s, h) => s + h.qty, 0)}</span>
+          {t("hardware")} <span className="count-pill">{hw.reduce((s, h) => s + h.qty, 0)}</span>
           <button className={"toggle" + (actual ? " on" : "")} onClick={() => setActual(!actual)} aria-pressed={actual}>
-            <IRuler size={15} /> Actual size
+            <IRuler size={15} /> {t("actualSize")}
           </button>
         </h3>
         {actual && (
           <p className="note">
-            Lay a piece on the screen to compare.{" "}
+            {t("compare")}{" "}
             <button className="btn link inline" onClick={() => setCalib(true)}>
-              Calibrate
+              {t("calibrate")}
             </button>
           </p>
         )}
@@ -156,7 +162,7 @@ export default function PartsPanel({
               <>
                 <span className="part-art">{actual && canActualSize(h.kind) ? <HwArt kind={h.kind} len={h.len} dia={h.dia} pxPerMm={ppm} /> : <HwArt kind={h.kind} len={h.len} dia={h.dia} fit={56} />}</span>
                 <span className="ptext">
-                  <b>{h.name}</b>
+                  <b>{label.hw(h)}</b>
                   <span>{h.spec || " "}</span>
                 </span>
               </>,
@@ -169,8 +175,8 @@ export default function PartsPanel({
           <div className="notbox">
             <IAlert size={18} />
             <div>
-              <b>Not in the box</b>
-              <span>Wall screws and plugs for fixing it to the wall. Pick ones that suit your wall.</span>
+              <b>{t("notInBox")}</b>
+              <span>{t("notInBoxText")}</span>
             </div>
           </div>
         )}
@@ -178,23 +184,21 @@ export default function PartsPanel({
         <AnimatePresence>
           {nMissing > 0 && (
             <motion.div className="missbox" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 8 }}>
-              <b>
-                {nMissing} {nMissing === 1 ? "thing" : "things"} missing
-              </b>
-              <span>You can still build the steps that don&apos;t need {nMissing === 1 ? "it" : "them"}. Spare fittings are usually free at IKEA.</span>
+              <b>{t("missingCount", { count: nMissing })}</b>
+              <span>{t("missingText", { count: nMissing })}</span>
               <button className="btn link inline" onClick={onMissingHelp}>
-                How to get spare parts
+                {t("spareHelp")}
               </button>
             </motion.div>
           )}
         </AnimatePresence>
       </div>
       <div className="pane-foot">
-        <button className="btn round" onClick={onBack} aria-label="Back">
+        <button className="btn round" onClick={onBack} aria-label={t("back")}>
           <IArrowLeft />
         </button>
         <button className={"btn primary big" + (going ? " going" : "")} onClick={confirm}>
-          <span>{going ? "All set" : nMissing ? "Continue anyway" : "Everything's here"}</span>
+          <span>{going ? t("allSet") : nMissing ? t("continueAnyway") : t("allHere")}</span>
           <IArrowRight />
         </button>
       </div>
@@ -223,24 +227,25 @@ function dims(s: [number, number, number]) {
 }
 
 function Calibrate({ ppm, onClose }: { ppm: number; onClose: (v?: number) => void }) {
+  const t = useTranslations("guide.parts.calib");
   const [v, setV] = useState(ppm);
   const w = 85.6 * v, h = 53.98 * v;
   return (
     <motion.div className="modal-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => onClose()}>
-      <motion.div className="modal" initial={{ y: 30, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()} role="dialog" aria-label="Calibrate actual size">
-        <button className="btn round small close" onClick={() => onClose()} aria-label="Close">
+      <motion.div className="modal" initial={{ y: 30, scale: 0.98 }} animate={{ y: 0, scale: 1 }} exit={{ y: 20, opacity: 0 }} onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t("label")}>
+        <button className="btn round small close" onClick={() => onClose()} aria-label={t("close")}>
           <IClose />
         </button>
-        <h3>Match a bank card</h3>
-        <p className="sub">Hold any card against the screen and slide until the outline matches its edges.</p>
+        <h3>{t("title")}</h3>
+        <p className="sub">{t("sub")}</p>
         <div className="calib-stage">
           <div className="calib-card" style={{ width: w, height: h }}>
             <span />
           </div>
         </div>
-        <input type="range" min={2.4} max={7.5} step={0.01} value={v} onChange={(e) => setV(Number(e.target.value))} aria-label="Card size" />
+        <input type="range" min={2.4} max={7.5} step={0.01} value={v} onChange={(e) => setV(Number(e.target.value))} aria-label={t("cardSize")} />
         <button className="btn primary" onClick={() => onClose(v)}>
-          Looks right
+          {t("ok")}
         </button>
       </motion.div>
     </motion.div>

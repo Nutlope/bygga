@@ -1,0 +1,53 @@
+{
+  "meta": "Your workshop | Bygga",
+  "title": "Your workshop",
+  "lead": "Everything you've built, side by side and to scale.",
+  "time": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "stats": {
+    "built": "Built",
+    "time": "Time",
+    "panels": "Panels",
+    "fittings": "Fittings"
+  },
+  "firstHere": "Your first finished build will stand here.",
+  "going": "Still building",
+  "built": "Built",
+  "showroom": "Everything you built, to scale",
+  "person": "You, about 175 cm",
+  "size": "{w} × {h} cm",
+  "status": {
+    "last": "On the last step",
+    "step": "Step {step} of {total}",
+    "parts": "Checking parts",
+    "tools": "Checking tools"
+  },
+  "continue": "Continue",
+  "remove": "Remove {name}",
+  "removeTitle": "Remove",
+  "starters": {
+    "first": "{time}, a good first build",
+    "other": "{category}, {time}"
+  },
+  "empty": {
+    "floor": "Nothing here yet",
+    "title": "Your finished builds will stand here",
+    "text": "Side by side and to scale, next to a person for size. Pick something to build first.",
+    "browse": "Or browse all guides"
+  },
+  "badges": {
+    "title": "Badges",
+    "count": "{n} of {total}",
+    "first": { "name": "First build", "hint": "Finish anything" },
+    "drawers": { "name": "Drawer whisperer", "hint": "Build something with drawers" },
+    "anchor": { "name": "Safe and sound", "hint": "Fix a build to the wall" },
+    "team": { "name": "Team player", "hint": "Finish a two-person build" },
+    "fast": { "name": "Quick hands", "hint": "Beat the typical time" },
+    "bed": { "name": "Sweet dreams", "hint": "Build a bed" },
+    "books": { "name": "Bookworm", "hint": "Build a bookcase or shelf" },
+    "five": { "name": "Regular", "hint": "Finish five builds" }
+  }
+}

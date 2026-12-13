@@ -1,35 +1,41 @@
 import { Suspense } from "react";
+import { getTranslations } from "next-intl/server";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
+import LocaleSwitch from "./LocaleSwitch";
 import { IGithub } from "./art/Icons";
 import { getStars } from "@/lib/github";
 import { GITHUB_URL } from "@/lib/site";
 
-export default function SiteHeader() {
+export default async function SiteHeader() {
+  const t = await getTranslations("common.github");
   return (
     <header className="site-head">
       <div className="head-left">
         <Logo />
         <NavLinks />
       </div>
-      <Suspense fallback={<GithubLink stars={null} />}>
-        <GithubStars />
-      </Suspense>
+      <div className="head-right">
+        <LocaleSwitch />
+        <Suspense fallback={<GithubLink stars={null} label={t("label")} star={t("star")} />}>
+          <GithubStars />
+        </Suspense>
+      </div>
     </header>
   );
 }
 
 async function GithubStars() {
-  const stars = await getStars();
-  return <GithubLink stars={stars} />;
+  const [stars, t] = await Promise.all([getStars(), getTranslations("common.github")]);
+  return <GithubLink stars={stars} label={stars === null ? t("label") : t("labelStars", { count: stars })} star={t("star")} />;
 }
 
-function GithubLink({ stars }: { stars: number | null }) {
+function GithubLink({ stars, label, star }: { stars: number | null; label: string; star: string }) {
   return (
-    <a className="gh" href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label={stars === null ? "Star Bygga on GitHub" : `Star Bygga on GitHub, ${stars} ${stars === 1 ? "star" : "stars"} so far`}>
+    <a className="gh" href={GITHUB_URL} target="_blank" rel="noreferrer" aria-label={label}>
       <span className="gh-main">
         <IGithub size={17} />
-        <span className="gh-label">Star</span>
+        <span className="gh-label">{star}</span>
       </span>
       {stars !== null && (
         <span className="gh-count">

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { Figure } from "./art/Figure";
 import { ICamera, ICheck, IClose, IExternal, IImage, IKey, ILock, IMic, IVolume, IWand } from "./art/Icons";
 import { KEY_URL, setUserKey, useUserKey } from "@/lib/userKey";
@@ -14,20 +15,15 @@ export type KeyTrouble = "key" | "credits";
 
 const BILLING_URL = "https://api.together.ai/settings/billing";
 
-const FEATURES = {
-  next: { icon: IMic, b: "Say “next”", rest: "and it moves on. Your hands stay on the build." },
-  ask: { icon: IVolume, b: "Ask when you're stuck,", rest: "out loud or typed, and hear the answer." },
-  see: { icon: IImage, b: "See the exact part", rest: "it means, drawn from your guide." },
-  photo: { icon: ICamera, b: "Snap the box label", rest: "to find its guide." },
-  draft: { icon: IWand, b: "Steps for any product,", rest: "even ones we don't have yet." },
-};
+// the words of each feature and reason are in the messages (key.features and key.why)
+const FEATURES = { next: IMic, ask: IVolume, see: IImage, photo: ICamera, draft: IWand };
 
-const COPY: Record<KeyWhy, { title: (name?: string) => string; bubble: string; features: (keyof typeof FEATURES)[] }> = {
-  voice: { title: () => "Go hands-free", bubble: "Next!", features: ["next", "ask", "see"] },
-  ask: { title: () => "Ask about any step", bubble: "Which one?", features: ["ask", "see", "next"] },
-  photo: { title: () => "Search with a photo", bubble: "Found it", features: ["photo", "ask", "next"] },
-  draft: { title: (name) => (name ? `Steps for ${name}` : "Steps for any product"), bubble: "How?", features: ["draft", "next", "ask"] },
-  key: { title: () => "Your Together AI key", bubble: "Hi!", features: ["next", "ask", "see"] },
+const COPY: Record<KeyWhy, (keyof typeof FEATURES)[]> = {
+  voice: ["next", "ask", "see"],
+  ask: ["ask", "see", "next"],
+  photo: ["photo", "ask", "next"],
+  draft: ["draft", "next", "ask"],
+  key: ["next", "ask", "see"],
 };
 
 /**
@@ -59,8 +55,10 @@ export default function KeyModal({
   /** Runs inside the tap on Save, before anything waits: lets the guide start audio, which Safari only allows from a tap. */
   onGesture?: () => void;
 }) {
+  const t = useTranslations("key");
   const key = useUserKey();
-  const copy = COPY[why];
+  const features = COPY[why];
+  const title = why === "draft" && name ? t("why.draft.titleNamed", { name }) : t(`why.${why}.title`);
   const [editing, setEditing] = useState(!key || trouble === "key");
   const [draft, setDraft] = useState("");
   const [state, setState] = useState<"idle" | "checking" | "bad" | "busy" | "saved">("idle");
@@ -149,12 +147,12 @@ export default function KeyModal({
   const bad = state === "bad" || state === "busy";
   const help =
     state === "bad"
-      ? "Together didn't accept that key. Copy it again from your Together dashboard."
+      ? t("help.bad")
       : state === "busy"
-        ? "That's a lot of tries. Wait a few minutes, then paste it again."
+        ? t("help.busy")
         : trouble === "key" && !draft
-      ? "Together turned your saved key away. Paste a new one."
-      : null;
+          ? t("help.turnedAway")
+          : null;
 
   // on the body, so nothing it's opened from (a moving search box, a sheet) can clip or shift it
   return createPortal(
@@ -172,31 +170,31 @@ export default function KeyModal({
         transition={{ type: "spring", stiffness: 420, damping: 34 }}
         onClick={(e) => e.stopPropagation()}
       >
-        <button className="key-x" onClick={close} aria-label="Close">
+        <button className="key-x" onClick={close} aria-label={t("close")}>
           <IClose size={18} />
         </button>
 
         <div className="key-hero" aria-hidden="true">
           <Figure pose="wave" size={92} />
-          <span className="key-bubble">{copy.bubble}</span>
+          <span className="key-bubble">{t(`why.${why}.bubble`)}</span>
           <span className="key-tag">
             <IKey size={15} />
           </span>
         </div>
 
-        <h2 id="key-title">{copy.title(name)}</h2>
-        <p className="key-sub">Bygga&apos;s AI runs on your own Together AI key.</p>
+        <h2 id="key-title">{title}</h2>
+        <p className="key-sub">{t("sub")}</p>
 
         <ul className="key-feats">
-          {copy.features.map((f) => {
-            const { icon: Icon, b, rest } = FEATURES[f];
+          {features.map((f) => {
+            const Icon = FEATURES[f];
             return (
               <li key={f}>
                 <span className="key-feat-ico">
                   <Icon size={17} />
                 </span>
                 <span>
-                  <b>{b}</b> {rest}
+                  <b>{t(`features.${f}.b`)}</b> {t(`features.${f}.rest`)}
                 </span>
               </li>
             );
@@ -207,18 +205,21 @@ export default function KeyModal({
           <div className="key-cost out">
             <span className="key-cent">$0</span>
             <span>
-              <b>Your Together credit ran out.</b>
-              <a href={BILLING_URL} target="_blank" rel="noreferrer">
-                Add credit <IExternal size={12} />
-              </a>{" "}
-              and it picks up where it left off.
+              {t.rich("creditOut", {
+                b: (c) => <b>{c}</b>,
+                a: (c) => (
+                  <a href={BILLING_URL} target="_blank" rel="noreferrer">
+                    {c} <IExternal size={12} />
+                  </a>
+                ),
+              })}
             </span>
           </div>
         ) : (
           <div className="key-cost">
             <span className="key-cent">1¢</span>
             <span>
-              <b>About a cent a build.</b> A few cents if the room is busy. $5 of credit lasts 100+ builds.
+              {t.rich("cost", { b: (c) => <b>{c}</b> })}
             </span>
           </div>
         )}
@@ -227,8 +228,8 @@ export default function KeyModal({
           <div className="key-have">
             <span className="key-have-ico">{state === "saved" ? <ICheck size={17} strokeWidth={2.6} /> : <IKey size={17} />}</span>
             <span className="key-have-text">
-              <b>Key saved</b>
-              <span>Ending in {key.slice(-4)}</span>
+              <b>{t("saved")}</b>
+              <span>{t("ending", { last: key.slice(-4) })}</span>
             </span>
             <button
               className="link-btn"
@@ -237,10 +238,10 @@ export default function KeyModal({
                 setTimeout(() => input.current?.focus(), 30);
               }}
             >
-              Change
+              {t("change")}
             </button>
             <button className="link-btn" onClick={() => setUserKey("")}>
-              Remove
+              {t("remove")}
             </button>
           </div>
         ) : (
@@ -269,8 +270,8 @@ export default function KeyModal({
                   setDraft(v);
                   save(v);
                 }}
-                placeholder="Paste your key"
-                aria-label="Together AI API key"
+                placeholder={t("placeholder")}
+                aria-label={t("inputLabel")}
                 aria-invalid={bad}
                 aria-describedby="key-help"
                 autoComplete="off"
@@ -282,12 +283,12 @@ export default function KeyModal({
             <button className="btn primary key-save" type="submit" disabled={!draft.trim() || state === "checking" || state === "saved"}>
               {state === "saved" ? (
                 <>
-                  <ICheck size={17} strokeWidth={2.8} /> Saved
+                  <ICheck size={17} strokeWidth={2.8} /> {t("savedShort")}
                 </>
               ) : state === "checking" ? (
-                "Checking"
+                t("checking")
               ) : (
-                "Save"
+                t("save")
               )}
             </button>
           </form>
@@ -296,15 +297,15 @@ export default function KeyModal({
         <p id="key-help" className={"key-help" + (help ? " bad" : "")} role={help ? "alert" : undefined}>
           {help ?? (
             <>
-              No key yet?{" "}
+              {t("noKey")}{" "}
               <a href={KEY_URL} target="_blank" rel="noreferrer">
-                Make one at together.ai <IExternal size={12} />
+                {t("makeOne")} <IExternal size={12} />
               </a>
             </>
           )}
         </p>
         <p className="key-safe">
-          <ILock size={13} /> Stays in this browser. Bygga never stores it.
+          <ILock size={13} /> {t("safe")}
         </p>
 
         {skip && (

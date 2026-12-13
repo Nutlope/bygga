@@ -2,16 +2,18 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { Figure } from "../art/Figure";
 import { ISparkle } from "../art/Icons";
 
 /** Shown while Together AI works out an unknown product: a flat pack box opening, panels peeking out. */
 export default function Loader({ query, ai }: { query: string; ai: boolean }) {
-  const lines = [`Looking up ${query.toUpperCase()}`, "Reading the measurements", "Sorting the hardware", "Counting the fittings", "Drawing the steps"];
+  const t = useTranslations("guide.loader");
+  const lines = [t("lookingUp", { query: query.toUpperCase() }), t("measurements"), t("hardware"), t("fittings"), t("steps")];
   const [i, setI] = useState(0);
   useEffect(() => {
-    const t = setInterval(() => setI((x) => Math.min(lines.length - 1, x + 1)), 1700);
-    return () => clearInterval(t);
+    const timer = setInterval(() => setI((x) => Math.min(lines.length - 1, x + 1)), 1700);
+    return () => clearInterval(timer);
   }, [lines.length]);
   return (
     <div className="loader">
@@ -44,7 +46,7 @@ export default function Loader({ query, ai }: { query: string; ai: boolean }) {
         </div>
         {ai && (
           <span className="ai-badge quiet">
-            <ISparkle size={15} /> Thinking with Together AI
+            <ISparkle size={15} /> {t("thinking")}
           </span>
         )}
       </div>

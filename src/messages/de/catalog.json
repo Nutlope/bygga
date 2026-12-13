@@ -1,0 +1,149 @@
+{
+  "tools": {
+    "allen": {
+      "name": "Inbusschlüssel",
+      "hint": "Der kleine L-förmige Schlüssel",
+      "alt": "Er liegt im Karton, meist in der Tüte mit den Schrauben.",
+      "short": "Liegt im Karton, bei den Schrauben.",
+      "need": "einen Inbusschlüssel",
+      "none": "Kein Inbusschlüssel?"
+    },
+    "screwdriver": {
+      "name": "Kreuzschlitz-Schraubendreher",
+      "hint": "Kreuzförmige Spitze",
+      "alt": "Ein Akkuschrauber auf kleinster Stufe geht auch. Die letzte Umdrehung machst du von Hand, damit die Schraube nicht durchdreht.",
+      "short": "Akkuschrauber auf kleiner Stufe. Von Hand nachziehen.",
+      "need": "einen Kreuzschlitz-Schraubendreher",
+      "none": "Kein Kreuzschlitz-Schraubendreher?"
+    },
+    "flathead": {
+      "name": "Schlitz-Schraubendreher",
+      "hint": "Gerade Spitze",
+      "alt": "Mit einer Münze lassen sich die runden Metallverschlüsse auch drehen.",
+      "short": "Eine Münze dreht die runden Verschlüsse.",
+      "need": "einen Schlitz-Schraubendreher",
+      "none": "Kein Schlitz-Schraubendreher?"
+    },
+    "hammer": {
+      "name": "Hammer",
+      "hint": "Für Dübel und Nägel",
+      "alt": "Holzdübel gehen mit festem Druck oder einem Gummihammer rein. Für die Nägel der Rückwand brauchst du einen Hammer.",
+      "short": "Fest drücken oder ein Gummihammer.",
+      "need": "einen Hammer",
+      "none": "Kein Hammer?"
+    },
+    "drill": {
+      "name": "Bohrmaschine",
+      "hint": "Nur für die Wandbefestigung",
+      "alt": "Leih dir eine bei den Nachbarn. Du brauchst sie nur, um das Möbel an der Wand zu befestigen, damit es nicht umkippt.",
+      "short": "Leih dir eine. Nur für die Wandbefestigung.",
+      "need": "eine Bohrmaschine",
+      "none": "Keine Bohrmaschine?"
+    },
+    "level": {
+      "name": "Wasserwaage",
+      "hint": "Praktisch, aber kein Muss",
+      "alt": "Eine Wasserwaagen-App auf dem Handy geht genauso gut.",
+      "short": "Eine Wasserwaagen-App auf dem Handy reicht.",
+      "need": "eine Wasserwaage",
+      "none": "Keine Wasserwaage?"
+    },
+    "tape": {
+      "name": "Maßband",
+      "hint": "Um zu prüfen, ob es rechtwinklig ist",
+      "alt": "Eine Schnur geht auch. Miss beide Diagonalen von Ecke zu Ecke: Sind sie gleich lang, ist es rechtwinklig.",
+      "short": "Schnur geht: beide Diagonalen messen.",
+      "need": "ein Maßband",
+      "none": "Kein Maßband?"
+    },
+    "pencil": {
+      "name": "Bleistift",
+      "hint": "Zum Anzeichnen an der Wand",
+      "alt": "Jeder Stift geht.",
+      "short": "Jeder Stift geht.",
+      "need": "einen Bleistift",
+      "none": "Kein Bleistift?"
+    },
+    "wrench": {
+      "name": "Schraubenschlüssel",
+      "hint": "Liegt im Karton",
+      "alt": "Eine Wasserpumpenzange geht auch.",
+      "short": "Eine Wasserpumpenzange geht auch.",
+      "need": "einen Schraubenschlüssel",
+      "none": "Kein Schraubenschlüssel?"
+    },
+    "knife": {
+      "name": "Cuttermesser",
+      "hint": "Zum Öffnen des Kartons",
+      "alt": "Eine Schere geht auch. Schneide nur das Klebeband durch, damit die Platten keine Kratzer bekommen.",
+      "short": "Schere geht. Nur das Klebeband schneiden.",
+      "need": "ein Cuttermesser",
+      "none": "Kein Cuttermesser?"
+    }
+  },
+  "warn": {
+    "two": "Zu zweit",
+    "loose": "Noch nicht ganz festziehen",
+    "hand": "Nur von Hand festziehen",
+    "wall": "An der Wand befestigen",
+    "square": "Rechtwinklig halten",
+    "floor": "Untergrund schützen",
+    "face": "Löcher zeigen nach innen",
+    "tip": "Kippgefahr"
+  },
+  "hw": {
+    "dowel": "Holzdübel",
+    "camScrew": "Exzenterbolzen",
+    "cam": "Exzenterverbinder",
+    "screw": "Schraube",
+    "nail": "Nagel",
+    "pin": "Bodenträger",
+    "legScrew": "Beinschraube",
+    "bolt": "Inbusschraube",
+    "plate": "Beinplatte",
+    "bracket": "Wandwinkel",
+    "runner": "Schubladenschiene",
+    "knob": "Knopf",
+    "handle": "Griff",
+    "hinge": "Scharnier",
+    "glide": "Filzgleiter",
+    "plug": "Wanddübel",
+    "castor": "Rolle",
+    "gasLift": "Gasdruckfeder",
+    "connector": "Verbinder",
+    "roller": "Türrolle",
+    "flatHinge": "Flachscharnier",
+    "hook": "Haken",
+    "clip": "Kunststoffclip",
+    "strap": "Kippsicherungsband",
+    "nut": "Mutter",
+    "washer": "Unterlegscheibe",
+    "stud": "Gewindestift",
+    "clamp": "Klemme",
+    "angle": "Winkel",
+    "foot": "Fuß",
+    "cap": "Abdeckkappe",
+    "spacer": "Wandabstandhalter"
+  },
+  "wallScrew": "Wandschraube",
+  "kinds": {
+    "bookcase": "Bücherregal",
+    "cube": "Würfelregal",
+    "chest": "Kommode",
+    "nightstand": "Nachttisch",
+    "wardrobe": "Kleiderschrank",
+    "cabinet": "Schrank",
+    "shoe": "Schuhschrank",
+    "tv": "TV-Bank",
+    "desk": "Schreibtisch",
+    "dining": "Esstisch",
+    "coffee": "Couchtisch",
+    "bed": "Bettgestell",
+    "sofa": "Sofa",
+    "corner": "Ecksofa",
+    "chair": "Stuhl",
+    "office": "Bürostuhl",
+    "stool": "Hocker",
+    "bench": "Bank"
+  }
+}

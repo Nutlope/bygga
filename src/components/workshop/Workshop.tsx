@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useFormatter, useTranslations } from "next-intl";
 import { catalogSpec } from "@/lib/catalog";
 import { buildPlan } from "@/lib/plan";
 import { totals } from "@/lib/plan/contents";
@@ -14,7 +15,6 @@ import { peekShot, shot, type Shot } from "@/engine/thumbs";
 import Thumb from "../Thumb";
 import Drawing from "../Drawing";
 import { Figure, ScaleFigure } from "../art/Figure";
-import { fmtMin } from "../guide/CoverPanel";
 import { IArrowRight, IBed, IBox, ICheck, IClock, IClose, ILibrary, IPeople, IWall } from "../art/Icons";
 
 interface Row {
@@ -24,10 +24,12 @@ interface Row {
   done: boolean;
 }
 
-function fmtTime(min: number) {
-  if (min < 60) return `${min} min`;
+type T = ReturnType<typeof useTranslations<"workshop">>;
+
+function fmtTime(t: T, min: number) {
+  if (min < 60) return t("time.minutes", { m: min });
   const h = Math.floor(min / 60), r = min % 60;
-  return r ? `${h} h ${r} min` : `${h} h`;
+  return r ? t("time.hoursMinutes", { h, m: r }) : t("time.hours", { h });
 }
 
 /** Building time, only when the steps were followed (older saves only had start and end). */
@@ -40,6 +42,7 @@ function spentOf(r: Row) {
 }
 
 export default function Workshop() {
+  const t = useTranslations("workshop");
   const mounted = useMounted();
   const [removed, setRemoved] = useState<string[]>([]);
   const rows: Row[] = useMemo(() => {
@@ -76,25 +79,25 @@ export default function Workshop() {
     <div className="workshop">
       <header className="ws-head">
         <div>
-          <h1>Your workshop</h1>
-          <p className="lead">Everything you&apos;ve built, side by side and to scale.</p>
+          <h1>{t("title")}</h1>
+          <p className="lead">{t("lead")}</p>
         </div>
         {built.length > 0 && (
           <dl className="ws-stats">
             <div>
-              <dt>Built</dt>
+              <dt>{t("stats.built")}</dt>
               <dd>{built.length}</dd>
             </div>
             <div>
-              <dt>Time</dt>
-              <dd>{fmtTime(minutes)}</dd>
+              <dt>{t("stats.time")}</dt>
+              <dd>{fmtTime(t, minutes)}</dd>
             </div>
             <div>
-              <dt>Panels</dt>
+              <dt>{t("stats.panels")}</dt>
               <dd>{panels}</dd>
             </div>
             <div>
-              <dt>Fittings</dt>
+              <dt>{t("stats.fittings")}</dt>
               <dd>{fittings}</dd>
             </div>
           </dl>
@@ -105,12 +108,12 @@ export default function Workshop() {
         <Empty />
       ) : (
         <>
-          {built.length > 0 ? <Showroom rows={built} /> : <EmptyFloor note="Your first finished build will stand here." />}
+          {built.length > 0 ? <Showroom rows={built} /> : <EmptyFloor note={t("firstHere")} />}
 
           {going.length > 0 && (
             <section className="ws-section">
               <div className="ws-sec-head">
-                <h2>Still building</h2>
+                <h2>{t("going")}</h2>
                 <span>{going.length}</span>
               </div>
               <div className="ws-going">
@@ -126,7 +129,7 @@ export default function Workshop() {
           {built.length > 0 && (
             <section className="ws-section">
               <div className="ws-sec-head">
-                <h2>Built</h2>
+                <h2>{t("built")}</h2>
                 <span>{built.length}</span>
               </div>
               <div className="ws-grid">
@@ -141,10 +144,8 @@ export default function Workshop() {
 
           <section className="ws-section">
             <div className="ws-sec-head">
-              <h2>Badges</h2>
-              <span>
-                {badges.size} of {BADGES.length}
-              </span>
+              <h2>{t("badges.title")}</h2>
+              <span>{t("badges.count", { n: badges.size, total: BADGES.length })}</span>
             </div>
             <div className="badges">
               {BADGES.map((b) => {
@@ -153,8 +154,8 @@ export default function Workshop() {
                   <div key={b.id} className={"badge" + (on ? " on" : "")}>
                     <span className="badge-ico">{b.icon}</span>
                     <span className="badge-text">
-                      <b>{b.name}</b>
-                      <span>{b.hint}</span>
+                      <b>{t(`badges.${b.id}.name`)}</b>
+                      <span>{t(`badges.${b.id}.hint`)}</span>
                     </span>
                   </div>
                 );
@@ -173,6 +174,7 @@ const VIEW = { az: 0.34, el: 0.3 };
 const PERSON = 1750;
 
 function Showroom({ rows }: { rows: Row[] }) {
+  const t = useTranslations("workshop");
   const wrap = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(0);
   useEffect(() => {
@@ -227,7 +229,7 @@ function Showroom({ rows }: { rows: Row[] }) {
   const figH = feet && head ? feet.y - head.y : 0;
 
   return (
-    <section className="showroom" aria-label="Everything you built, to scale">
+    <section className="showroom" aria-label={t("showroom")}>
       <div className="sr-stage" ref={wrap} style={{ height: h }}>
         {s && (
           <motion.div className="sr-img" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.5 }}>
@@ -237,7 +239,7 @@ function Showroom({ rows }: { rows: Row[] }) {
             {feet && figH > 20 && (
               <div className="sr-person" style={{ left: feet.x, top: feet.y, height: figH }}>
                 <ScaleFigure className="scale-person" />
-                <span>You, about 175 cm</span>
+                <span>{t("person")}</span>
               </div>
             )}
             {rows.map((r, i) => {
@@ -246,7 +248,7 @@ function Showroom({ rows }: { rows: Row[] }) {
               return (
                 <Link key={r.p.slug} href={`/build/${r.p.slug}`} className="sr-tag" style={{ left: pt.x, top: pt.y }}>
                   <b>{r.spec.name}</b>
-                  <span>{r.spec.size.w} &times; {r.spec.size.h} cm</span>
+                  <span>{t("size", { w: r.spec.size.w, h: r.spec.size.h })}</span>
                 </Link>
               );
             })}
@@ -260,10 +262,11 @@ function Showroom({ rows }: { rows: Row[] }) {
 /* ---------- lists ---------- */
 
 function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
+  const t = useTranslations("workshop");
   const p = r.p;
   const pct = p.phase === "steps" ? p.step / Math.max(1, p.steps) : p.phase === "parts" ? 0.06 : 0.03;
   const href = `/build/${p.slug}${p.spec ? `?q=${encodeURIComponent(p.spec.name)}` : ""}`;
-  const status = p.phase === "steps" ? (p.step + 1 >= p.steps ? "On the last step" : `Step ${p.step + 1} of ${p.steps}`) : p.phase === "parts" ? "Checking parts" : "Checking tools";
+  const status = p.phase === "steps" ? (p.step + 1 >= p.steps ? t("status.last") : t("status.step", { step: p.step + 1, total: p.steps })) : p.phase === "parts" ? t("status.parts") : t("status.tools");
   return (
     <motion.div className="going" layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, height: 0, marginTop: 0 }} transition={{ duration: 0.3 }}>
       <Link href={href} className="going-link">
@@ -279,10 +282,10 @@ function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
           </span>
         </span>
         <span className="going-go">
-          Continue <IArrowRight size={15} />
+          {t("continue")} <IArrowRight size={15} />
         </span>
       </Link>
-      <button className="x-btn" onClick={onRemove} aria-label={`Remove ${r.spec.name}`} title="Remove">
+      <button className="x-btn" onClick={onRemove} aria-label={t("remove", { name: r.spec.name })} title={t("removeTitle")}>
         <IClose size={15} />
       </button>
     </motion.div>
@@ -290,6 +293,8 @@ function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
 }
 
 function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
+  const t = useTranslations("workshop");
+  const format = useFormatter();
   const p = r.p;
   const when = new Date(p.builtAt ?? p.doneAt ?? p.updatedAt);
   const spent = spentOf(r);
@@ -302,17 +307,17 @@ function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
           <span>{r.spec.variant}</span>
           <span className="built-meta">
             <span>
-              <ICheck size={14} strokeWidth={2.4} /> {when.toLocaleDateString(undefined, { day: "numeric", month: "short" })}
+              <ICheck size={14} strokeWidth={2.4} /> {format.dateTime(when, { day: "numeric", month: "short" })}
             </span>
             {spent && (
               <span>
-                <IClock size={14} /> {fmtTime(spent)}
+                <IClock size={14} /> {fmtTime(t, spent)}
               </span>
             )}
           </span>
         </span>
       </Link>
-      <button className="x-btn" onClick={onRemove} aria-label={`Remove ${r.spec.name}`} title="Remove">
+      <button className="x-btn" onClick={onRemove} aria-label={t("remove", { name: r.spec.name })} title={t("removeTitle")}>
         <IClose size={15} />
       </button>
     </motion.div>
@@ -323,12 +328,12 @@ function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
 
 // times come from the catalog, so they can't drift from the guides
 const STARTERS = [
-  { slug: "lack-side-table", note: (s: ProductSpec) => `${fmtMin(s.minutes)}, a good first build` },
-  { slug: "kallax-2x2", note: (s: ProductSpec) => `${s.category}, ${fmtMin(s.minutes)}` },
-  { slug: "malm-3-drawers", note: (s: ProductSpec) => `${s.category}, ${fmtMin(s.minutes)}` },
+  { slug: "lack-side-table", note: (t: T, s: ProductSpec) => t("starters.first", { time: fmtTime(t, s.minutes) }) },
+  { slug: "kallax-2x2", note: (t: T, s: ProductSpec) => t("starters.other", { category: s.category, time: fmtTime(t, s.minutes) }) },
+  { slug: "malm-3-drawers", note: (t: T, s: ProductSpec) => t("starters.other", { category: s.category, time: fmtTime(t, s.minutes) }) },
 ].flatMap(({ slug, note }) => {
   const s = catalogSpec(slug);
-  return s ? [{ slug, name: s.name, note: note(s) }] : [];
+  return s ? [{ slug, name: s.name, note: (t: T) => note(t, s) }] : [];
 });
 
 function EmptyFloor({ note }: { note: string }) {
@@ -352,23 +357,24 @@ function EmptyFloor({ note }: { note: string }) {
 }
 
 function Empty() {
+  const t = useTranslations("workshop");
   return (
     <div className="ws-empty">
-      <EmptyFloor note="Nothing here yet" />
+      <EmptyFloor note={t("empty.floor")} />
       <div className="ws-empty-copy">
-        <h2>Your finished builds will stand here</h2>
-        <p>Side by side and to scale, next to a person for size. Pick something to build first.</p>
+        <h2>{t("empty.title")}</h2>
+        <p>{t("empty.text")}</p>
         <div className="ws-starters">
           {STARTERS.map((s) => (
             <Link key={s.slug} href={`/build/${s.slug}`} className="starter">
               <b>{s.name}</b>
-              <span>{s.note}</span>
+              <span>{s.note(t)}</span>
               <IArrowRight size={16} />
             </Link>
           ))}
         </div>
         <Link href="/browse" className="ws-browse">
-          Or browse all guides
+          {t("empty.browse")}
         </Link>
       </div>
     </div>
@@ -377,15 +383,16 @@ function Empty() {
 
 /* ---------- badges ---------- */
 
-const BADGES: { id: string; name: string; hint: string; icon: React.ReactNode }[] = [
-  { id: "first", name: "First build", hint: "Finish anything", icon: <ICheck size={19} strokeWidth={2.4} /> },
-  { id: "drawers", name: "Drawer whisperer", hint: "Build something with drawers", icon: <IBox size={19} /> },
-  { id: "anchor", name: "Safe and sound", hint: "Fix a build to the wall", icon: <IWall size={19} /> },
-  { id: "team", name: "Team player", hint: "Finish a two-person build", icon: <IPeople size={19} /> },
-  { id: "fast", name: "Quick hands", hint: "Beat the typical time", icon: <IClock size={19} /> },
-  { id: "bed", name: "Sweet dreams", hint: "Build a bed", icon: <IBed size={19} /> },
-  { id: "books", name: "Bookworm", hint: "Build a bookcase or shelf", icon: <ILibrary size={19} /> },
-  { id: "five", name: "Regular", hint: "Finish five builds", icon: <span className="bi">5</span> },
+// names and hints: workshop.badges.<id>
+const BADGES: { id: "first" | "drawers" | "anchor" | "team" | "fast" | "bed" | "books" | "five"; icon: React.ReactNode }[] = [
+  { id: "first", icon: <ICheck size={19} strokeWidth={2.4} /> },
+  { id: "drawers", icon: <IBox size={19} /> },
+  { id: "anchor", icon: <IWall size={19} /> },
+  { id: "team", icon: <IPeople size={19} /> },
+  { id: "fast", icon: <IClock size={19} /> },
+  { id: "bed", icon: <IBed size={19} /> },
+  { id: "books", icon: <ILibrary size={19} /> },
+  { id: "five", icon: <span className="bi">5</span> },
 ];
 
 function earned(built: Row[]) {

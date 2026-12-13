@@ -24,12 +24,22 @@
 5. Try the AI parts: `cp .env.example .env.local`, set `TOGETHER_API_KEY`, then paste `bygga-dev-mock-key-000000` into the app's key box. The server swaps in your `TOGETHER_API_KEY`, and only `npm run dev` accepts the mock key.
 6. Replay the listening tests after touching the voice: `npm run voice:check`
 7. Rebuild the catalog when IKEA's listings change: `npm run ikea:fetch && npm run ikea:build && npm run ikea:check`
-8. Before pushing: `npm run lint && npm run build`
+8. Check the translations after touching any copy: `npm run i18n:check`
+9. Before pushing: `npm run lint && npm run build`
+
+## Languages
+
+The interface speaks English (the default, at `/`) and German (at `/de`), with [next-intl](https://next-intl.dev). The first visit follows the browser's language; the switcher in the header changes it and stays on the same page.
+
+- Strings live in `src/messages/<locale>/<area>.json`. English is the source: `npm run i18n:check` and the type check fail when another language misses a key or changes a `{placeholder}`.
+- Add a language: add its code to `src/i18n/routing.ts`, copy `src/messages/en` to `src/messages/<code>`, translate it and register the files in `src/i18n/messages.ts`.
+- Not translated yet: the generated assembly steps (`src/lib/plan`) and the voice, which only speaks English (Kokoro has no voice for most languages). The help chat answers in the visitor's language.
 
 ## Roadmap
 
 - [ ] teach the generator the last odd shapes in `scripts/ikea/skips.ts`: three-cornered shelves, corner combinations, PAX widths that don't split into frames
 - [ ] give the voice more languages than English
+- [ ] translate the generated assembly steps, not just the interface
 - [ ] test the manual scanner (`NEXT_PUBLIC_SCAN=1`) on a stack of real manuals and bring it back
 - We don't mirror IKEA's PDF manuals, on purpose. Every guide is generated, and each cover links to the official manual on ikea.com.
 

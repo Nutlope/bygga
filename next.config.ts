@@ -1,4 +1,12 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+import { routing } from "./src/i18n/routing";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+// the languages whose addresses carry a prefix (/de/...); English, the default, has none
+const PREFIXED = routing.locales.filter((l) => l !== routing.defaultLocale).join("|");
 
 /*
  * Everything the site loads comes from itself: scripts, fonts (next/font), the voice clips and analytics
@@ -36,11 +44,12 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   // the share cards read their fonts and drawings from disk
+  // (every page sits under the [locale] segment, see src/i18n/routing.ts)
   outputFileTracingIncludes: {
-    "/opengraph-image": ["./src/lib/og/*.woff", "./public/og/hero-bygga.png", "./public/og/hero-paper.png"],
-    "/twitter-image": ["./src/lib/og/*.woff", "./public/og/hero-bygga.png", "./public/og/hero-paper.png"],
-    "/build/*/opengraph-image*": ["./src/lib/og/*.woff", "./public/og/*.png"],
-    "/build/*/twitter-image*": ["./src/lib/og/*.woff", "./public/og/*.png"],
+    "/[locale]/opengraph-image": ["./src/lib/og/*.woff", "./public/og/hero-bygga.png", "./public/og/hero-paper.png"],
+    "/[locale]/twitter-image": ["./src/lib/og/*.woff", "./public/og/hero-bygga.png", "./public/og/hero-paper.png"],
+    "/[locale]/build/*/opengraph-image*": ["./src/lib/og/*.woff", "./public/og/*.png"],
+    "/[locale]/build/*/twitter-image*": ["./src/lib/og/*.woff", "./public/og/*.png"],
   },
   async headers() {
     return [
@@ -50,7 +59,7 @@ const nextConfig: NextConfig = {
       },
       {
         // share cards only change on deploy: let the CDN keep them, so a viral link renders each card once
-        source: "/:path(opengraph-image|twitter-image)",
+        source: `/:locale(${PREFIXED})?/:path(opengraph-image|twitter-image)`,
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600, s-maxage=31536000, stale-while-revalidate=86400" },
           // Next sets its own Cache-Control on dynamic images; Vercel's CDN reads this one first
@@ -58,7 +67,7 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/build/:slug/:img(opengraph-image|twitter-image)",
+        source: `/:locale(${PREFIXED})?/build/:slug/:img(opengraph-image|twitter-image)`,
         headers: [
           { key: "Cache-Control", value: "public, max-age=3600, s-maxage=31536000, stale-while-revalidate=86400" },
           // Next sets its own Cache-Control on dynamic images; Vercel's CDN reads this one first
@@ -91,8 +100,13 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     // the manual scanner is parked for v2: old links land on the search instead
-    return process.env.NEXT_PUBLIC_SCAN === "1" ? [] : [{ source: "/scan", destination: "/", permanent: false }];
+    return process.env.NEXT_PUBLIC_SCAN === "1"
+      ? []
+      : [
+          { source: "/scan", destination: "/", permanent: false },
+          { source: `/:locale(${PREFIXED})/scan`, destination: "/:locale", permanent: false },
+        ];
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

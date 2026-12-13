@@ -1,0 +1,183 @@
+{
+  "label": "Help",
+  "stuck": "Stuck on step {n}?",
+  "needHand": "Need a hand?",
+  "common": "Common questions while unpacking.",
+  "close": "Close help",
+  "ask": "Ask about this step",
+  "yourKey": "Your key",
+  "addKey": "Add your key",
+  "suggest": {
+    "what": "What do I do here?",
+    "screw": "Which screw goes where?",
+    "way": "Which way round does this go?"
+  },
+  "noteKey": "Answers come with pictures of the parts. Snap a part to ask which one it is.",
+  "noteNoKey": "Answers come with pictures of the parts. Runs on your own Together AI key, about a cent a build.",
+  "yourPhoto": "Your photo",
+  "thinking": "Thinking",
+  "fixKey": "Fix your key",
+  "addCredit": "Add credit",
+  "whichPart": "Which part is this?",
+  "photoLabel": "Which part is this? Take a photo",
+  "placeholder": "Type your question",
+  "yourQuestion": "Your question",
+  "send": "Send",
+  "errors": {
+    "key": "Together turned your key away, so I couldn't answer.",
+    "credits": "Your Together credit ran out, so I couldn't answer.",
+    "failed": "I couldn't reach the helper just now. Try the quick answers above, or ask again in a moment."
+  },
+  "pics": {
+    "thisStepLabel": "Step {n}, this step",
+    "goTo": "Go to step {n}: {title}",
+    "thisStep": "This step",
+    "step": "Step {n}",
+    "inBox": "{count} in the box",
+    "wallPlug": "Wall plug",
+    "wallScrew": "Wall screw",
+    "notInBox": "Not in the box"
+  },
+  "report": {
+    "done": "Thanks. We'll check step {n} against the real box. Trust the paper manual for now.",
+    "button": "This step doesn't match my box"
+  },
+  "faq": {
+    "missing": {
+      "q": "A part is missing or broken",
+      "a": "Note the number printed on the panel or the bag. IKEA stores and customer service usually replace small fittings for free, and you can keep building the steps that don't need it."
+    },
+    "redo": {
+      "q": "I think I did an earlier step wrong",
+      "a": "Open the overview, jump back to that step and watch it again. Most fittings come out easily if you haven't locked the cams yet."
+    },
+    "dowelStuck": {
+      "q": "The dowel won't go in",
+      "a": "Twist it while pushing, or tap it gently with a hammer. Don't force it sideways. If the hole has sawdust in it, blow it out first."
+    },
+    "dowelDepth": {
+      "q": "How far should dowels go in?",
+      "a": "About halfway. The other half goes into the next panel."
+    },
+    "dowelGlue": {
+      "q": "Do I need glue?",
+      "a": "No. The fit is tight on purpose. Glue makes it impossible to take apart later."
+    },
+    "boltTight": {
+      "q": "How tight should the bolts be?",
+      "a": "Snug, then a little more. If the step says don't tighten fully yet, leave a few turns so the parts can still line up."
+    },
+    "boltSpins": {
+      "q": "The bolt spins without tightening",
+      "a": "The thread may have stripped. Try the spare from the bag, or move the bolt slightly and turn it in slowly."
+    },
+    "camStuck": {
+      "q": "The cam lock won't turn",
+      "a": "Check the arrow on the cam points at the bolt hole before you turn. The bolt head must sit inside the cam's opening."
+    },
+    "camWay": {
+      "q": "Which way do I turn it?",
+      "a": "Clockwise, about half a turn, until you feel it pull the panels together. Stop when it feels firm."
+    },
+    "camGap": {
+      "q": "The panels still have a gap",
+      "a": "Push the panels together by hand while you turn the cam. If it still gaps, the bolt may not be screwed in far enough."
+    },
+    "nailBends": {
+      "q": "The nail keeps bending",
+      "a": "Hold it straight with a pair of pliers or a folded piece of cardboard, and use lighter taps."
+    },
+    "nailCount": {
+      "q": "How many nails do I use?",
+      "a": "Space them about every 15 cm along each edge. Start at the corners so the back stays square."
+    },
+    "squareDiagonals": {
+      "q": "The diagonals don't match",
+      "a": "Push gently on the corner of the longer diagonal until both measurements are equal. Then nail the back on straight away."
+    },
+    "squareNoTape": {
+      "q": "No tape measure?",
+      "a": "Use a piece of string. Hold it corner to corner, pinch it, and compare with the other diagonal."
+    },
+    "flipTurn": {
+      "q": "How do I turn it without breaking it?",
+      "a": "Keep it flat and lift by the sides, not the top. For anything tall, do this with a second person."
+    },
+    "standupWobbly": {
+      "q": "It feels wobbly once standing",
+      "a": "That's normal before it's against the wall. Check the floor is level and the back panel is fully nailed."
+    },
+    "shelfRocks": {
+      "q": "The shelf rocks",
+      "a": "One of the pins is in a different row. Count the holes from the top on each corner and match them."
+    },
+    "shelfHeights": {
+      "q": "Can I change shelf heights later?",
+      "a": "Yes. Lift the shelf out, move the four pins, and drop it back in."
+    },
+    "anchorNeed": {
+      "q": "Do I really need to fix it to the wall?",
+      "a": "Yes for anything tall or with drawers. It stops it from tipping over, especially around children."
+    },
+    "anchorScrews": {
+      "q": "Which screws should I use?",
+      "a": "It depends on your wall. Plasterboard, brick and wood all need different plugs. A hardware store can match them if you bring the bracket."
+    },
+    "anchorRent": {
+      "q": "I rent and can't drill",
+      "a": "Ask your landlord: most allow anchoring for safety. Some walls take adhesive anchors, but screws are always safer."
+    },
+    "drawerBottom": {
+      "q": "The drawer bottom won't slide in",
+      "a": "Make sure the grooves line up on both sides. The bottom goes in shiny side up and slides along until it stops."
+    },
+    "drawerSticks": {
+      "q": "The drawer sticks or won't close",
+      "a": "Check the runners on both sides are at the same height and the open end faces the front."
+    },
+    "runnersWay": {
+      "q": "Which way round do the runners go?",
+      "a": "The wheel or open end goes to the front. Left and right are mirror images, so check the marks on each one."
+    },
+    "legsWobble": {
+      "q": "The table wobbles",
+      "a": "Loosen the wobbly leg a quarter turn, press the table down, then tighten again. Check the floor is level."
+    },
+    "legsStraight": {
+      "q": "The leg won't screw in straight",
+      "a": "Back it out, line it up straight above the hole, and start turning gently. Don't force it if it catches."
+    },
+    "doorsGap": {
+      "q": "The door gap is uneven",
+      "a": "Each hinge has small adjustment screws. The front one moves the door sideways, the back one moves it in and out."
+    },
+    "doorsClosed": {
+      "q": "The door won't stay closed",
+      "a": "Check both hinge arms clicked onto their plates. Press firmly until you hear the click."
+    },
+    "hingeFlat": {
+      "q": "The hinge doesn't sit flat",
+      "a": "Press the cup fully into the round hole before putting the screws in."
+    },
+    "slatsLeft": {
+      "q": "There are slats left over",
+      "a": "Check the spacing: they should be spread evenly. Some beds include a spare."
+    },
+    "joinLineUp": {
+      "q": "The panels don't line up",
+      "a": "Check the holes face each other and the finished edge points to the front."
+    },
+    "joinHold": {
+      "q": "It's hard to hold everything",
+      "a": "Lean the panels against a wall or ask someone to hold them for a minute."
+    },
+    "screwBite": {
+      "q": "The screw won't bite",
+      "a": "Push firmly while turning slowly. If it spins freely, the hole may be stripped: try the spare screw."
+    },
+    "screwDrill": {
+      "q": "Can I use a drill?",
+      "a": "Only on the lowest setting, and finish by hand. Power tools strip the soft board easily."
+    }
+  }
+}

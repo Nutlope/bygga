@@ -1,0 +1,68 @@
+{
+  "close": "Schließen",
+  "sub": "Die KI von Bygga läuft mit deinem eigenen Together-AI-Key.",
+  "features": {
+    "next": {
+      "b": "Sag „weiter“",
+      "rest": "und es geht zum nächsten Schritt. Deine Hände bleiben am Möbel."
+    },
+    "ask": {
+      "b": "Frag, wenn du nicht weiterkommst,",
+      "rest": "laut oder getippt, und hör dir die Antwort an."
+    },
+    "see": {
+      "b": "Sieh genau das Teil,",
+      "rest": "das gemeint ist, gezeichnet aus deiner Anleitung."
+    },
+    "photo": {
+      "b": "Fotografier das Kartonetikett,",
+      "rest": "um die Anleitung zu finden."
+    },
+    "draft": {
+      "b": "Schritte für jedes Produkt,",
+      "rest": "auch für solche, die wir noch nicht haben."
+    }
+  },
+  "why": {
+    "voice": {
+      "title": "Freihändig bauen",
+      "bubble": "Weiter!"
+    },
+    "ask": {
+      "title": "Frag zu jedem Schritt",
+      "bubble": "Welches?"
+    },
+    "photo": {
+      "title": "Mit einem Foto suchen",
+      "bubble": "Gefunden"
+    },
+    "draft": {
+      "title": "Schritte für jedes Produkt",
+      "titleNamed": "Schritte für {name}",
+      "bubble": "Wie?"
+    },
+    "key": {
+      "title": "Dein Together-AI-Key",
+      "bubble": "Hallo!"
+    }
+  },
+  "creditOut": "<b>Dein Together-Guthaben ist aufgebraucht.</b><a>Guthaben aufladen</a>, dann geht es dort weiter, wo es aufgehört hat.",
+  "cost": "<b>Etwa einen Cent pro Aufbau.</b> Ein paar Cent, wenn viel los ist. 5 $ Guthaben reichen für über 100 Aufbauten.",
+  "saved": "Key gespeichert",
+  "ending": "Endet auf {last}",
+  "change": "Ändern",
+  "remove": "Entfernen",
+  "placeholder": "Key einfügen",
+  "inputLabel": "Together-AI-API-Key",
+  "savedShort": "Gespeichert",
+  "checking": "Wird geprüft",
+  "save": "Speichern",
+  "help": {
+    "bad": "Together hat diesen Key nicht akzeptiert. Kopier ihn noch einmal aus deinem Together-Dashboard.",
+    "busy": "Das waren viele Versuche. Warte ein paar Minuten und füg ihn dann noch mal ein.",
+    "turnedAway": "Together hat deinen gespeicherten Key abgelehnt. Füg einen neuen ein."
+  },
+  "noKey": "Noch keinen Key?",
+  "makeOne": "Erstell einen auf together.ai",
+  "safe": "Bleibt in diesem Browser. Bygga speichert ihn nie."
+}

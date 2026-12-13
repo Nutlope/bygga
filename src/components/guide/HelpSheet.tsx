@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
 import { faqFor } from "@/lib/faq";
 import { stepContents } from "@/lib/plan/contents";
@@ -83,8 +84,9 @@ export function readAnswer(raw: string, plan: Plan, done = true) {
   text = text.replace(/[ \t]+\n/g, "\n").replace(/[ \t]{2,}/g, " ").replace(/\n{3,}/g, "\n\n").replace(/[ \t]+([.,!?])/g, "$1").trim();
   // an answer that names a panel or a step without tagging it still gets its picture
   if (done && !tagged) {
-    for (const m of text.matchAll(/\b(?:part|panel)\s+([A-Z])\b/g)) add(partOf(m[1]));
-    for (const m of text.matchAll(/\bstep\s+(\d{1,3})\b/gi)) add(stepOf(m[1]));
+    // English and German words, the languages answers come in
+    for (const m of text.matchAll(/\b(?:part|panel|Teil|Platte)\s+([A-Z])\b/g)) add(partOf(m[1]));
+    for (const m of text.matchAll(/\b(?:step|Schritt)\s+(\d{1,3})\b/gi)) add(stepOf(m[1]));
   }
   return { text, shows };
 }
@@ -139,6 +141,8 @@ export default function HelpSheet({
   /** Goes to a step an answer points at. */
   onGoto?: (index: number) => void;
 }) {
+  const t = useTranslations("help");
+  const locale = useLocale();
   const kind = index >= 0 ? plan.steps[index].kind : "general";
   const faqs = faqFor(kind);
   // keyboard and screen reader users land inside the sheet, not behind it
@@ -205,7 +209,7 @@ export default function HelpSheet({
     ctrl.current = c;
     // answers that never came aren't part of the conversation
     const history = msgs.filter((m) => !m.error && m.content).map((m) => ({ role: m.role, content: m.content }));
-    const next: Msg[] = [...msgs, { role: "user", content: question || "Which part is this?", image }, { role: "assistant", content: "" }];
+    const next: Msg[] = [...msgs, { role: "user", content: question || t("whichPart"), image }, { role: "assistant", content: "" }];
     setMsgs(next);
     setQ("");
     setBusy(true);
@@ -213,7 +217,7 @@ export default function HelpSheet({
       const res = await fetch("/api/help", {
         method: "POST",
         headers: { "Content-Type": "application/json", ...keyHeaders() },
-        body: JSON.stringify({ context: helpContext(plan, index), question: question || "Which part is this? Match it to the parts list.", history, image }),
+        body: JSON.stringify({ context: helpContext(plan, index), question: question || "Which part is this? Match it to the parts list.", history, image, locale }),
         signal: c.signal,
       });
       if (res.status === 401 || res.status === 402) throw new Error(res.status === 401 ? "key" : "credits");
@@ -242,12 +246,7 @@ export default function HelpSheet({
         c[c.length - 1] = {
           role: "assistant",
           error,
-          content:
-            error === "key"
-              ? "Together turned your key away, so I couldn't answer."
-              : error === "credits"
-                ? "Your Together credit ran out, so I couldn't answer."
-                : "I couldn't reach the helper just now. Try the quick answers above, or ask again in a moment.",
+          content: error === "key" ? t("errors.key") : error === "credits" ? t("errors.credits") : t("errors.failed"),
         };
         return c;
       });
@@ -264,7 +263,7 @@ export default function HelpSheet({
         className="side-sheet"
         role="dialog"
         aria-modal="true"
-        aria-label="Help"
+        aria-label={t("label")}
         initial={{ x: 40, opacity: 0 }}
         animate={{ x: 0, opacity: 1 }}
         exit={{ x: 40, opacity: 0 }}
@@ -274,25 +273,25 @@ export default function HelpSheet({
         <div className="sheet-head">
           <Figure pose="think" bubble="?" size={64} />
           <div>
-            <h2>{index >= 0 ? `Stuck on step ${index + 1}?` : "Need a hand?"}</h2>
-            <p className="sub">{index >= 0 ? plan.steps[index].title : "Common questions while unpacking."}</p>
+            <h2>{index >= 0 ? t("stuck", { n: index + 1 }) : t("needHand")}</h2>
+            <p className="sub">{index >= 0 ? plan.steps[index].title : t("common")}</p>
           </div>
-          <button className="btn round small" onClick={onClose} aria-label="Close help">
+          <button className="btn round small" onClick={onClose} aria-label={t("close")}>
             <IClose />
           </button>
         </div>
         <div className="sheet-body" ref={scroller}>
           <div className="faq">
             {faqs.map((f, i) => (
-              <div key={f.q} className={"faq-item" + (open === i ? " open" : "")}>
+              <div key={f} className={"faq-item" + (open === i ? " open" : "")}>
                 <button onClick={() => setOpen(open === i ? null : i)} aria-expanded={open === i}>
-                  <span>{f.q}</span>
+                  <span>{t(`faq.${f}.q`)}</span>
                   <IChevronDown size={18} />
                 </button>
                 <AnimatePresence initial={false}>
                   {open === i && (
                     <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}>
-                      <p>{f.a}</p>
+                      <p>{t(`faq.${f}.a`)}</p>
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -303,21 +302,21 @@ export default function HelpSheet({
 
           <div className="ask-head">
             <ISparkle size={18} />
-            <b>Ask about this step</b>
+            <b>{t("ask")}</b>
             <button className="ask-key" onClick={() => onAddKey?.(ai ? "key" : "ask")}>
-              <IKey size={13} /> {ai ? "Your key" : "Add your key"}
+              <IKey size={13} /> {ai ? t("yourKey") : t("addKey")}
             </button>
           </div>
           {msgs.length === 0 && (
             <>
               <div className="ask-suggest">
-                {["What do I do here?", "Which screw goes where?", "Which way round does this go?"].map((s) => (
+                {[t("suggest.what"), t("suggest.screw"), t("suggest.way")].map((s) => (
                   <button key={s} className="chip" onClick={() => ask(s)}>
                     {s}
                   </button>
                 ))}
               </div>
-              <p className="ask-note">{ai ? "Answers come with pictures of the parts. Snap a part to ask which one it is." : "Answers come with pictures of the parts. Runs on your own Together AI key, about a cent a build."}</p>
+              <p className="ask-note">{ai ? t("noteKey") : t("noteNoKey")}</p>
             </>
           )}
           <div className="msgs">
@@ -327,17 +326,17 @@ export default function HelpSheet({
               return (
                 <motion.div key={i} className={"msg " + m.role + (m.error ? " err" : "") + (a?.shows.length ? " pics" : "")} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  {m.image && <img src={m.image} alt="Your photo" />}
-                  {a ? a.text ? <p>{a.text}</p> : busy && last ? <span className="typing">Thinking</span> : null : <p>{m.content}</p>}
+                  {m.image && <img src={m.image} alt={t("yourPhoto")} />}
+                  {a ? a.text ? <p>{a.text}</p> : busy && last ? <span className="typing">{t("thinking")}</span> : null : <p>{m.content}</p>}
                   {a && a.shows.length > 0 && <Pictures plan={plan} index={index} shows={a.shows} onShow={onShow} onGoto={onGoto} />}
                   {m.error === "key" && (
                     <button className="msg-fix" onClick={() => onAddKey?.("key", "key")}>
-                      <IKey size={14} /> Fix your key
+                      <IKey size={14} /> {t("fixKey")}
                     </button>
                   )}
                   {m.error === "credits" && (
                     <a className="msg-fix" href="https://api.together.ai/settings/billing" target="_blank" rel="noreferrer">
-                      Add credit <IExternal size={12} />
+                      {t("addCredit")} <IExternal size={12} />
                     </a>
                   )}
                 </motion.div>
@@ -352,11 +351,11 @@ export default function HelpSheet({
             ask(q);
           }}
         >
-          <button type="button" className="btn round small" onClick={() => file.current?.click()} disabled={busy} aria-label="Which part is this? Take a photo" title="Which part is this?">
+          <button type="button" className="btn round small" onClick={() => file.current?.click()} disabled={busy} aria-label={t("photoLabel")} title={t("whichPart")}>
             <ICamera />
           </button>
-          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Type your question" aria-label="Your question" />
-          <button type="submit" className="btn round small primary" disabled={busy || !q.trim()} aria-label="Send">
+          <input ref={inputRef} value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("placeholder")} aria-label={t("yourQuestion")} />
+          <button type="submit" className="btn round small primary" disabled={busy || !q.trim()} aria-label={t("send")}>
             <ISend />
           </button>
           <input
@@ -370,7 +369,7 @@ export default function HelpSheet({
               e.target.value = "";
               if (!f) return;
               const img = await shrink(f);
-              ask("Which part is this?", img);
+              ask(t("whichPart"), img);
             }}
           />
         </form>
@@ -381,6 +380,7 @@ export default function HelpSheet({
 
 /** What an answer points at, drawn from this guide: the panel, the fitting, the step. */
 function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: number; shows: Show[]; onShow?: (ids: string[] | null) => void; onGoto?: (index: number) => void }) {
+  const t = useTranslations("help.pics");
   const id = plan.spec.name + plan.spec.variant;
   return (
     <div className="msg-pics">
@@ -389,10 +389,10 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
           const st = plan.steps[x.index];
           const here = x.index === index;
           return (
-            <button key={"s" + x.index} className="pic step" disabled={here || !onGoto} onClick={() => onGoto?.(x.index)} aria-label={here ? `Step ${x.index + 1}, this step` : `Go to step ${x.index + 1}: ${st.title}`}>
+            <button key={"s" + x.index} className="pic step" disabled={here || !onGoto} onClick={() => onGoto?.(x.index)} aria-label={here ? t("thisStepLabel", { n: x.index + 1 }) : t("goTo", { n: x.index + 1, title: st.title })}>
               <Thumb id={id} plan={plan} mode={{ kind: "step", index: x.index }} w={260} h={190} className="pic-thumb" />
               <span className="pic-cap">
-                <b>{here ? "This step" : `Step ${x.index + 1}`}</b>
+                <b>{here ? t("thisStep") : t("step", { n: x.index + 1 })}</b>
                 <span>{st.title}</span>
               </span>
             </button>
@@ -407,7 +407,7 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
                 <b>
                   <span className="letter sm">{p.label}</span> {p.name}
                 </b>
-                <span>{p.qty} in the box</span>
+                <span>{t("inBox", { count: p.qty })}</span>
               </figcaption>
             </figure>
           );
@@ -419,8 +419,8 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
               <HwArt kind={h.kind} len={h.len} dia={h.dia} fit={76} />
             </span>
             <figcaption className="pic-cap">
-              <b>{h.notIncluded ? (h.kind === "plug" ? "Wall plug" : "Wall screw") : h.name}</b>
-              <span>{h.notIncluded ? "Not in the box" : [h.spec, `${h.qty} in the box`].filter(Boolean).join(", ")}</span>
+              <b>{h.notIncluded ? (h.kind === "plug" ? t("wallPlug") : t("wallScrew")) : h.name}</b>
+              <span>{h.notIncluded ? t("notInBox") : [h.spec, t("inBox", { count: h.qty })].filter(Boolean).join(", ")}</span>
             </figcaption>
           </figure>
         );
@@ -431,6 +431,7 @@ function Pictures({ plan, index, shows, onShow, onGoto }: { plan: Plan; index: n
 
 /** "This step doesn't match my box": goes to /api/feedback so wrong steps get fixed. */
 function Report({ plan, index }: { plan: Plan; index: number }) {
+  const t = useTranslations("help.report");
   const [sent, setSent] = useState(false);
   const send = () => {
     setSent(true);
@@ -441,10 +442,10 @@ function Report({ plan, index }: { plan: Plan; index: number }) {
     }).catch(() => {});
   };
   return sent ? (
-    <p className="report-done">Thanks. We&apos;ll check step {index + 1} against the real box. Trust the paper manual for now.</p>
+    <p className="report-done">{t("done", { n: index + 1 })}</p>
   ) : (
     <button className="report-btn" onClick={send}>
-      <IFlag size={16} /> This step doesn&apos;t match my box
+      <IFlag size={16} /> {t("button")}
     </button>
   );
 }

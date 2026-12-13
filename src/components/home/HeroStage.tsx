@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import StageView from "../StageView";
 import { catalogSpec } from "@/lib/catalog";
 import { buildPlan } from "@/lib/plan";
@@ -14,6 +15,7 @@ const HOLD = 3200;
 
 /** A manual page that keeps building furniture by itself. Tabs pick what it builds. */
 export default function HeroStage() {
+  const t = useTranslations("home.hero");
   const [i, setI] = useState(0);
   const plans = useMemo(() => SHOW.map((s) => buildPlan(catalogSpec(s)!)), []);
   const plan = plans[i];
@@ -49,17 +51,15 @@ export default function HeroStage() {
           <AnimatePresence mode="wait">
             <motion.div key={i} className="hero-cap-text" initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.35 }}>
               <b>{plan.spec.name}</b>
-              <span>
-                {plan.spec.variant}, {plan.steps.length} steps
-              </span>
+              <span>{t("caption", { variant: plan.spec.variant, count: plan.steps.length })}</span>
             </motion.div>
           </AnimatePresence>
           <Link href={`/build/${SHOW[i]}`} className="hero-go">
-            Build this <IArrowRight size={16} />
+            {t("build")} <IArrowRight size={16} />
           </Link>
         </div>
       </div>
-      <div className="hero-tabs" role="tablist" aria-label="Pick a product to watch">
+      <div className="hero-tabs" role="tablist" aria-label={t("tabs")}>
         {plans.map((p, k) => (
           <button key={SHOW[k]} role="tab" aria-selected={k === i} className={"hero-tab" + (k === i ? " on" : "")} onClick={() => pick(k)}>
             {p.spec.name}

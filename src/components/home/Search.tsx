@@ -1,17 +1,20 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { articleNo, articlesReady, loadArticles, searchCatalog, slugify, matchCatalog } from "@/lib/search";
 import Drawing from "../Drawing";
 import { keyHeaders } from "@/lib/userKey";
 import { IArrowRight, ICamera, ISearch, ISparkle } from "../art/Icons";
 import KeyModal, { type KeyTrouble } from "../KeyModal";
 
+// product names as the catalog knows them (the search reads English words), so they stay the same in every language
 const EXAMPLES = ["KALLAX", "MALM 3 drawers", "802.758.87", "BILLY bookcase", "LACK side table", "HEMNES chest", "IDÅSEN desk"];
 
 export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boolean }) {
+  const t = useTranslations("home.search");
   const router = useRouter();
   const [q, setQ] = useState("");
   const [focus, setFocus] = useState(false);
@@ -98,11 +101,11 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
       if (!r.ok) throw new Error(j.error);
       if (j.name) {
         setQ(j.query || j.name);
-        setMsg(`Found ${j.name}${j.variant ? `, ${j.variant}` : ""}`);
+        setMsg(j.variant ? t("foundVariant", { name: j.name, variant: j.variant }) : t("found", { name: j.name }));
         setTimeout(() => go(j.query || j.name), 650);
-      } else setMsg("Couldn't read a name. Try a closer photo of the label.");
+      } else setMsg(t("noName"));
     } catch {
-      setMsg("Couldn't read that photo. Try again or type the name.");
+      setMsg(t("photoFailed"));
     } finally {
       setReading(false);
     }
@@ -140,17 +143,17 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
               setSel((s) => (s - 1 + rows) % rows);
             } else if (e.key === "Escape") input.current?.blur();
           }}
-          placeholder={reading ? "Reading your photo" : ph ? `Try ${ph}` : "Product name"}
-          aria-label="Product name from your box"
+          placeholder={reading ? t("reading") : ph ? t("tryExample", { example: ph }) : t("placeholder")}
+          aria-label={t("inputLabel")}
           autoComplete="off"
           spellCheck={false}
           autoFocus={autoFocus}
           enterKeyHint="go"
         />
-        <button type="button" className={"cam-btn" + (reading ? " busy" : "")} onClick={() => (ai ? file.current?.click() : setAskKey(""))} aria-label="Search with a photo of the box label" title="Snap the box label">
+        <button type="button" className={"cam-btn" + (reading ? " busy" : "")} onClick={() => (ai ? file.current?.click() : setAskKey(""))} aria-label={t("photoLabel")} title={t("photoTitle")}>
           <ICamera size={22} />
         </button>
-        <button type="submit" className="go-btn" aria-label="Find assembly steps">
+        <button type="submit" className="go-btn" aria-label={t("goLabel")}>
           <IArrowRight size={22} strokeWidth={2.4} />
         </button>
         <input
@@ -175,7 +178,7 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
             onClose={() => setAskKey(null)}
             onSaved={() => {
               setAskKey(null);
-              setMsg("Key saved. Tap the camera to snap the label.");
+              setMsg(t("keySaved"));
             }}
           />
         )}
@@ -192,8 +195,8 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
                   <ISparkle size={22} />
                 </span>
                 <span className="s-text">
-                  <b>Find &ldquo;{q.trim()}&rdquo;</b>
-                  <span>{ai ? "Together AI will work out the steps" : "Pick what it looks like, we'll do the rest"}</span>
+                  <b>{t("find", { query: q.trim() })}</b>
+                  <span>{ai ? t("aiHint") : t("pickHint")}</span>
                 </span>
                 <IArrowRight size={18} />
               </li>
@@ -206,6 +209,7 @@ export default function Search({ ai, autoFocus }: { ai: boolean; autoFocus?: boo
 }
 
 function SuggestRow({ slug, name, variant, minutes, active, onPick, onHover }: { slug: string; name: string; variant: string; minutes: number; active: boolean; onPick: () => void; onHover: () => void }) {
+  const t = useTranslations("home.search");
   return (
     <li role="option" aria-selected={active} className={"suggest-row" + (active ? " active" : "")} onMouseDown={(e) => e.preventDefault()} onClick={onPick} onMouseEnter={onHover}>
       <Drawing name={slug} w={112} h={84} className="s-thumb" eager />
@@ -213,7 +217,7 @@ function SuggestRow({ slug, name, variant, minutes, active, onPick, onHover }: {
         <b>{name}</b>
         <span>{variant}</span>
       </span>
-      <span className="s-min">{minutes} min</span>
+      <span className="s-min">{t("minutes", { count: minutes })}</span>
     </li>
   );
 }

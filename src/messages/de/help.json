@@ -1,0 +1,183 @@
+{
+  "label": "Hilfe",
+  "stuck": "Hängst du bei Schritt {n}?",
+  "needHand": "Brauchst du Hilfe?",
+  "common": "Häufige Fragen beim Auspacken.",
+  "close": "Hilfe schließen",
+  "ask": "Frag zu diesem Schritt",
+  "yourKey": "Dein Key",
+  "addKey": "Key hinzufügen",
+  "suggest": {
+    "what": "Was muss ich hier tun?",
+    "screw": "Welche Schraube kommt wohin?",
+    "way": "Wie herum gehört das?"
+  },
+  "noteKey": "Antworten kommen mit Bildern der Teile. Fotografier ein Teil, um zu fragen, welches es ist.",
+  "noteNoKey": "Antworten kommen mit Bildern der Teile. Läuft mit deinem eigenen Together-AI-Key, etwa einen Cent pro Aufbau.",
+  "yourPhoto": "Dein Foto",
+  "thinking": "Denke nach",
+  "fixKey": "Key korrigieren",
+  "addCredit": "Guthaben aufladen",
+  "whichPart": "Welches Teil ist das?",
+  "photoLabel": "Welches Teil ist das? Foto aufnehmen",
+  "placeholder": "Stell deine Frage",
+  "yourQuestion": "Deine Frage",
+  "send": "Senden",
+  "errors": {
+    "key": "Together hat deinen Key abgelehnt, deshalb konnte ich nicht antworten.",
+    "credits": "Dein Together-Guthaben ist aufgebraucht, deshalb konnte ich nicht antworten.",
+    "failed": "Ich erreiche den Helfer gerade nicht. Probier die Schnellantworten oben oder frag gleich noch mal."
+  },
+  "pics": {
+    "thisStepLabel": "Schritt {n}, dieser Schritt",
+    "goTo": "Zu Schritt {n}: {title}",
+    "thisStep": "Dieser Schritt",
+    "step": "Schritt {n}",
+    "inBox": "{count} im Karton",
+    "wallPlug": "Wanddübel",
+    "wallScrew": "Wandschraube",
+    "notInBox": "Nicht im Karton"
+  },
+  "report": {
+    "done": "Danke. Wir prüfen Schritt {n} mit dem echten Karton. Halte dich bis dahin an die Papieranleitung.",
+    "button": "Dieser Schritt passt nicht zu meinem Karton"
+  },
+  "faq": {
+    "missing": {
+      "q": "Ein Teil fehlt oder ist kaputt",
+      "a": "Notiere dir die Nummer auf der Platte oder dem Beutel. IKEA-Einrichtungshäuser und der Kundenservice ersetzen kleine Beschläge meist kostenlos, und du kannst die Schritte weiterbauen, die das Teil nicht brauchen."
+    },
+    "redo": {
+      "q": "Ich glaube, ich habe einen früheren Schritt falsch gemacht",
+      "a": "Öffne die Übersicht, spring zu dem Schritt zurück und sieh ihn dir noch einmal an. Die meisten Beschläge gehen leicht wieder raus, solange die Exzenter noch nicht festgedreht sind."
+    },
+    "dowelStuck": {
+      "q": "Der Holzdübel geht nicht rein",
+      "a": "Dreh ihn beim Drücken, oder klopf ihn vorsichtig mit dem Hammer ein. Nicht schräg reinzwingen. Ist Sägemehl im Loch, puste es vorher aus."
+    },
+    "dowelDepth": {
+      "q": "Wie tief kommen die Holzdübel rein?",
+      "a": "Etwa bis zur Hälfte. Die andere Hälfte steckt später in der nächsten Platte."
+    },
+    "dowelGlue": {
+      "q": "Brauche ich Leim?",
+      "a": "Nein. Die Dübel sitzen absichtlich stramm. Mit Leim kannst du das Möbel später nicht mehr auseinanderbauen."
+    },
+    "boltTight": {
+      "q": "Wie fest ziehe ich die Schrauben an?",
+      "a": "Handfest und dann noch ein kleines Stück. Steht im Schritt, dass du sie noch nicht ganz anziehen sollst, lass ein paar Umdrehungen Luft, damit sich die Teile noch ausrichten lassen."
+    },
+    "boltSpins": {
+      "q": "Die Schraube dreht durch",
+      "a": "Vielleicht ist das Gewinde ausgerissen. Nimm die Ersatzschraube aus dem Beutel, oder setz die Schraube leicht versetzt an und dreh sie langsam ein."
+    },
+    "camStuck": {
+      "q": "Der Exzenter lässt sich nicht drehen",
+      "a": "Prüf vor dem Drehen, ob der Pfeil auf dem Exzenter zum Bolzenloch zeigt. Der Kopf des Bolzens muss in der Öffnung des Exzenters sitzen."
+    },
+    "camWay": {
+      "q": "In welche Richtung drehe ich?",
+      "a": "Im Uhrzeigersinn, etwa eine halbe Umdrehung, bis du merkst, wie er die Platten zusammenzieht. Hör auf, sobald es sich fest anfühlt."
+    },
+    "camGap": {
+      "q": "Zwischen den Platten ist noch ein Spalt",
+      "a": "Drück die Platten mit der Hand zusammen, während du den Exzenter drehst. Bleibt der Spalt, ist der Bolzen vielleicht nicht tief genug eingeschraubt."
+    },
+    "nailBends": {
+      "q": "Der Nagel verbiegt sich immer",
+      "a": "Halt ihn mit einer Zange oder einem gefalteten Stück Pappe gerade und klopf sanfter."
+    },
+    "nailCount": {
+      "q": "Wie viele Nägel nehme ich?",
+      "a": "Etwa alle 15 cm entlang jeder Kante einen. Fang an den Ecken an, damit die Rückwand im rechten Winkel bleibt."
+    },
+    "squareDiagonals": {
+      "q": "Die Diagonalen sind nicht gleich lang",
+      "a": "Drück vorsichtig gegen die Ecke der längeren Diagonale, bis beide Maße gleich sind. Dann nagel die Rückwand sofort an."
+    },
+    "squareNoTape": {
+      "q": "Kein Maßband zur Hand?",
+      "a": "Nimm eine Schnur. Spann sie von Ecke zu Ecke, halt die Stelle fest und vergleich mit der anderen Diagonale."
+    },
+    "flipTurn": {
+      "q": "Wie drehe ich es, ohne dass etwas bricht?",
+      "a": "Halt es flach und heb es an den Seiten an, nicht oben. Bei allem, was hoch ist, macht ihr das am besten zu zweit."
+    },
+    "standupWobbly": {
+      "q": "Im Stehen wackelt es",
+      "a": "Das ist normal, solange es noch nicht an der Wand steht. Prüf, ob der Boden eben ist und die Rückwand vollständig angenagelt ist."
+    },
+    "shelfRocks": {
+      "q": "Der Einlegeboden kippelt",
+      "a": "Einer der Bodenträger steckt in einer anderen Reihe. Zähl an jeder Ecke die Löcher von oben und gleich sie an."
+    },
+    "shelfHeights": {
+      "q": "Kann ich die Höhe der Böden später ändern?",
+      "a": "Ja. Heb den Boden heraus, setz die vier Bodenträger um und leg ihn wieder auf."
+    },
+    "anchorNeed": {
+      "q": "Muss ich es wirklich an der Wand befestigen?",
+      "a": "Ja, bei allem, was hoch ist oder Schubladen hat. So kann es nicht umkippen, gerade wenn Kinder in der Nähe sind."
+    },
+    "anchorScrews": {
+      "q": "Welche Schrauben soll ich nehmen?",
+      "a": "Das hängt von deiner Wand ab. Gipskarton, Ziegel und Holz brauchen jeweils andere Dübel. Im Baumarkt findet man passende, wenn du den Winkel mitnimmst."
+    },
+    "anchorRent": {
+      "q": "Ich wohne zur Miete und darf nicht bohren",
+      "a": "Frag deinen Vermieter: Die meisten erlauben die Befestigung aus Sicherheitsgründen. Manche Wände halten Klebeanker, aber Schrauben sind immer sicherer."
+    },
+    "drawerBottom": {
+      "q": "Der Schubladenboden lässt sich nicht einschieben",
+      "a": "Achte darauf, dass die Nuten auf beiden Seiten auf einer Linie liegen. Der Boden kommt mit der glänzenden Seite nach oben rein und wird bis zum Anschlag geschoben."
+    },
+    "drawerSticks": {
+      "q": "Die Schublade klemmt oder schließt nicht",
+      "a": "Prüf, ob die Schienen auf beiden Seiten gleich hoch sitzen und das offene Ende nach vorn zeigt."
+    },
+    "runnersWay": {
+      "q": "Wie herum kommen die Schubladenschienen?",
+      "a": "Das Rad oder das offene Ende kommt nach vorn. Links und rechts sind spiegelverkehrt, also achte auf die Markierung an jeder Schiene."
+    },
+    "legsWobble": {
+      "q": "Der Tisch wackelt",
+      "a": "Lös das wackelnde Bein um eine Vierteldrehung, drück den Tisch nach unten und zieh es wieder fest. Prüf, ob der Boden eben ist."
+    },
+    "legsStraight": {
+      "q": "Das Bein lässt sich nicht gerade einschrauben",
+      "a": "Dreh es wieder heraus, setz es gerade über dem Loch an und dreh vorsichtig ein. Nicht mit Gewalt, wenn es hakt."
+    },
+    "doorsGap": {
+      "q": "Der Spalt an der Tür ist ungleichmäßig",
+      "a": "Jedes Scharnier hat kleine Einstellschrauben. Die vordere verschiebt die Tür seitlich, die hintere nach vorn und hinten."
+    },
+    "doorsClosed": {
+      "q": "Die Tür bleibt nicht zu",
+      "a": "Prüf, ob beide Scharnierarme auf ihren Montageplatten eingerastet sind. Drück fest, bis es klickt."
+    },
+    "hingeFlat": {
+      "q": "Das Scharnier liegt nicht flach auf",
+      "a": "Drück den Topf ganz in das runde Loch, bevor du die Schrauben eindrehst."
+    },
+    "slatsLeft": {
+      "q": "Es sind Latten übrig",
+      "a": "Prüf die Abstände: Die Latten sollten gleichmäßig verteilt sein. Bei manchen Betten liegt eine als Ersatz bei."
+    },
+    "joinLineUp": {
+      "q": "Die Platten passen nicht zusammen",
+      "a": "Prüf, ob die Löcher zueinander zeigen und die fertige Kante nach vorn weist."
+    },
+    "joinHold": {
+      "q": "Ich kann nicht alles gleichzeitig halten",
+      "a": "Lehn die Platten an eine Wand oder bitte jemanden, sie kurz festzuhalten."
+    },
+    "screwBite": {
+      "q": "Die Schraube greift nicht",
+      "a": "Drück fest und dreh langsam. Dreht sie frei durch, ist das Loch vielleicht ausgerissen: Nimm die Ersatzschraube."
+    },
+    "screwDrill": {
+      "q": "Darf ich einen Akkuschrauber nehmen?",
+      "a": "Nur auf der niedrigsten Stufe, und zieh zum Schluss von Hand nach. Elektrowerkzeug reißt die weiche Spanplatte leicht aus."
+    }
+  }
+}

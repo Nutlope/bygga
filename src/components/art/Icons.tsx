@@ -212,16 +212,6 @@ export function WarnIcon({ id, size = 36 }: { id: WarnId; size?: number }) {
   );
 }
 
-export const WARN_TEXT: Record<WarnId, string> = {
-  two: "Two people",
-  loose: "Don't tighten fully yet",
-  hand: "Tighten by hand only",
-  wall: "Fix it to the wall",
-  square: "Keep it square",
-  floor: "Protect the surface",
-  face: "Holes face inwards",
-  tip: "Tip-over risk",
-};
 
 export function IGithub({ size = 22, className }: { size?: number; className?: string }) {
   return (

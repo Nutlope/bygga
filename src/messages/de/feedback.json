@@ -1,0 +1,38 @@
+{
+  "give": "Feedback geben",
+  "button": "Feedback",
+  "title": "Feedback senden",
+  "close": "Schließen",
+  "about": "Worum geht es?",
+  "topics": {
+    "looks": "Modell sieht anders aus",
+    "size": "Falsche Größe",
+    "steps": "Schritte unklar",
+    "bug": "Etwas ist kaputt",
+    "idea": "Idee"
+  },
+  "hints": {
+    "none": "Was ist dir aufgefallen?",
+    "looks": "Was sieht anders aus als beim echten Möbel?",
+    "size": "Welches Maß stimmt nicht, und was steht auf deinem Karton?",
+    "steps": "Bei welchem Schritt bist du ausgestiegen?",
+    "bug": "Was ist passiert, und was hast du erwartet?",
+    "idea": "Was würde es besser machen?"
+  },
+  "step": "Schritt {n}",
+  "phase": {
+    "cover": "Übersicht",
+    "tools": "Werkzeug",
+    "parts": "Teile",
+    "done": "Fertig"
+  },
+  "sent": "Danke, ist angekommen.",
+  "sentNote": "Wir lesen jede Nachricht und verbessern zuerst die Anleitungen, die gemeldet werden.",
+  "yours": "Dein Feedback",
+  "email": "E-Mail, falls du eine Antwort möchtest (optional)",
+  "emailLabel": "E-Mail (optional)",
+  "failed": "Senden fehlgeschlagen. Prüf deine Verbindung und versuch es noch mal.",
+  "privacy": "Kein Konto nötig. Wir sehen nur, was du hier schreibst.",
+  "sending": "Wird gesendet",
+  "send": "Senden"
+}

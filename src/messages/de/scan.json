@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Anleitung scannen | Bygga",
+    "description": "Fotografier eine beliebige Montageanleitung, und Together AI macht daraus eine Schritt-für-Schritt-Anleitung in 3D."
+  },
+  "title": "Papieranleitung scannen",
+  "lead": "Für Möbel, die nicht von IKEA sind. Fotografier die Anleitung, und Together AI macht daraus eine Schritt-für-Schritt-Anleitung in 3D.",
+  "keyTitle": "Dein Together-AI-Key",
+  "photosTitle": "Fotos der Anleitung",
+  "photosHelp": "Das Deckblatt reicht schon. Mit jeder Seite wird es genauer.",
+  "drop": "Fotos hier ablegen oder <choose>auswählen</choose>",
+  "takePhoto": "Foto aufnehmen",
+  "page": "Seite {n}",
+  "removePage": "Seite {n} entfernen",
+  "add": "Hinzufügen",
+  "pdfTip": "Du hast ein PDF? Screenshots der Seiten gehen auch. Bis zu {max} Seiten.",
+  "whatIsIt": "Was ist es?",
+  "optional": "Optional",
+  "hintPlaceholder": "Zum Beispiel „Plattenspielerregal von Nordwood“",
+  "errors": {
+    "key": "Together AI hat deinen Key nicht akzeptiert. Prüf ihn und versuch es noch mal.",
+    "credits": "Dein Together-AI-Konto hat kein Guthaben mehr. Lade es auf und versuch es dann noch mal.",
+    "busy": "Zu viele Scans gleichzeitig. Warte kurz und versuch es dann noch mal.",
+    "unreadable": "Wir konnten die Fotos nicht lesen. Versuch helle, flache Aufnahmen von jeder Seite, gerade von oben.",
+    "failed": "Beim Zeichnen deiner Anleitung ist etwas schiefgelaufen. Versuch es noch mal.",
+    "pages": "Die Fotos sind nicht angekommen. Füg sie noch mal hinzu."
+  },
+  "billing": "Abrechnung",
+  "go": {
+    "noKey": "Füg deinen Key hinzu, um zu starten",
+    "make": "Anleitung aus {count, plural, one {# Foto} other {# Fotos}} erstellen",
+    "noPhotos": "Füg Fotos hinzu, um zu starten"
+  },
+  "goNote": "Dauert etwa eine Minute. Nutzt dein Together-AI-Guthaben, meist ein paar Cent.",
+  "done": {
+    "ready": "Anleitung fertig",
+    "summary": "{steps} Schritte, {parts} Teile, etwa {minutes} Minuten.",
+    "start": "Mit dem Aufbau starten",
+    "another": "Weitere scannen",
+    "note": "In diesem Browser gespeichert. Prüf jeden Schritt mit deiner Papieranleitung."
+  },
+  "live": {
+    "read": "Gelesen",
+    "reading": "{count, plural, one {# Seite} other {# Seiten}} werden gelesen",
+    "readOf": "{read} von {total}",
+    "found": "{name} gefunden",
+    "foundBy": "{name} von {brand} gefunden",
+    "planning": "Teile und Schritte werden ermittelt",
+    "counts": "{parts} Teile, {steps} Schritte",
+    "longest": "Der längste Teil",
+    "checking": "Prüfe, ob alles passt",
+    "fixing": "Ein paar Verbindungen werden korrigiert"
+  },
+  "cancel": "Abbrechen",
+  "privacy": "Dein Key und deine Fotos gehen für diesen Scan direkt an Together AI. Wir speichern sie nicht. Die fertige Anleitung wird nur in diesem Browser gespeichert.",
+  "key": {
+    "saved": "Key gespeichert",
+    "ending": "Endet auf {last}",
+    "endingOffline": "Endet auf {last}. Wir konnten ihn gerade nicht prüfen.",
+    "change": "Ändern",
+    "remove": "Entfernen",
+    "placeholder": "Key einfügen",
+    "inputLabel": "Together-AI-API-Key",
+    "checking": "Wird geprüft",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "bad": "Together AI hat diesen Key nicht akzeptiert. Kopier ihn noch einmal aus deinem Dashboard.",
+    "own": "Das Scannen läuft mit deinem eigenen Key, so behältst du die Kosten im Griff.",
+    "get": "Key holen"
+  }
+}

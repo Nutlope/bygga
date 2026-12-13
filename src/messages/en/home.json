@@ -1,0 +1,92 @@
+{
+  "page": {
+    "poweredBy": "Powered by <b>Together AI</b>",
+    "title": "Build IKEA furniture,<br></br>step by step.",
+    "lead": "Type the name from the box. Each step plays in 3D and is read out loud, with the parts, screws and tools it needs.",
+    "try": "Try",
+    "scan": "Not from IKEA? <u>Scan its paper manual</u>",
+    "howTitle": "How it works",
+    "how1Title": "Type the name",
+    "how1Text": "It's the big word on the box label, like KALLAX, or the number under it, like 802.758.87. Or snap a photo of it.",
+    "how2Title": "Check tools and parts",
+    "how2Text": "One tap if everything's there. Missing a piece? We'll tell you what to do.",
+    "how3Title": "Follow each step",
+    "how3Text": "Every step plays in 3D, with each screw shown up close. Drag to see any side.",
+    "popular": "Popular builds",
+    "allProducts": "All {count, number} products"
+  },
+  "search": {
+    "reading": "Reading your photo",
+    "tryExample": "Try {example}",
+    "placeholder": "Product name",
+    "inputLabel": "Product name from your box",
+    "photoLabel": "Search with a photo of the box label",
+    "photoTitle": "Snap the box label",
+    "goLabel": "Find assembly steps",
+    "found": "Found {name}",
+    "foundVariant": "Found {name}, {variant}",
+    "noName": "Couldn't read a name. Try a closer photo of the label.",
+    "photoFailed": "Couldn't read that photo. Try again or type the name.",
+    "keySaved": "Key saved. Tap the camera to snap the label.",
+    "find": "Find “{query}”",
+    "aiHint": "Together AI will work out the steps",
+    "pickHint": "Pick what it looks like, we'll do the rest",
+    "minutes": "{count} min"
+  },
+  "hero": {
+    "caption": "{variant}, {count, plural, one {# step} other {# steps}}",
+    "build": "Build this",
+    "tabs": "Pick a product to watch"
+  },
+  "resume": {
+    "continue": "Continue {name}",
+    "where": "You were on {where}",
+    "step": "step {step} of {total}",
+    "parts": "checking parts",
+    "tools": "checking tools"
+  },
+  "catalog": {
+    "cats": {
+      "all": "All",
+      "shelves": "Shelves",
+      "drawers": "Drawers",
+      "wardrobes": "Wardrobes",
+      "storage": "Cabinets",
+      "tables": "Tables",
+      "desks": "Desks",
+      "beds": "Beds",
+      "seating": "Chairs",
+      "sofas": "Sofas",
+      "kids": "Kids",
+      "outdoor": "Outdoor"
+    },
+    "minutes": "{count} min",
+    "hours": "{count, number} h",
+    "drawingAlt": "{name} line drawing",
+    "filterPlaceholder": "Name or article number",
+    "filterLabel": "Filter by name or article number",
+    "clear": "Clear filter",
+    "lookingUp": "Looking up that article number",
+    "noArticle": "No guide for that article number yet. Try the name on the box.",
+    "noMatch": "Nothing here matches “{query}”.",
+    "makeGuide": "Make a guide for {query}",
+    "showMore": "Show {count} more",
+    "shown": "{shown} of {total}"
+  },
+  "compare": {
+    "title": "The paper manual, explained",
+    "sub": "A KALLAX step redrawn in the style of the paper booklet, next to the same step on Bygga.",
+    "paper": "Booklet style",
+    "bygga": "On Bygga",
+    "q1": "“Two of which piece?”",
+    "a1": "Every part is lettered and counted.",
+    "q2": "“Which way round?”",
+    "a2": "Drag the step to see any side.",
+    "q3": "“Tapped in how far?”",
+    "a3": "A close-up shows how far it goes in.",
+    "products": "{count, number} IKEA products",
+    "voice": "Read out loud, hands free",
+    "free": "Free, no account",
+    "cta": "Try it on KALLAX"
+  }
+}

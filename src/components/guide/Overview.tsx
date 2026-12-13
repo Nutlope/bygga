@@ -2,6 +2,7 @@
 
 import { useEffect } from "react";
 import { motion } from "motion/react";
+import { useLocale, useTranslations } from "next-intl";
 import type { Plan } from "@/lib/types";
 import Thumb from "../Thumb";
 import { ICheck, IClose } from "../art/Icons";
@@ -12,13 +13,16 @@ export default function Overview({ plan, current, doneUpTo, onPick, onClose }: {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [onClose]);
+  const t = useTranslations("guide.overview");
+  // the generated steps are English: say so, so screen readers pronounce them right
+  const stepLang = useLocale() === "en" ? undefined : "en";
   const id = plan.spec.name + plan.spec.variant;
   return (
     <motion.div className="overlay-back" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose}>
       <motion.div
         className="overview"
         role="dialog"
-        aria-label="All steps"
+        aria-label={t("title")}
         initial={{ y: 30, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         exit={{ y: 20, opacity: 0 }}
@@ -27,10 +31,10 @@ export default function Overview({ plan, current, doneUpTo, onPick, onClose }: {
       >
         <div className="overview-head">
           <div>
-            <h2>All steps</h2>
-            <p className="sub">Like flipping through the manual. Tap any page to jump there.</p>
+            <h2>{t("title")}</h2>
+            <p className="sub">{t("sub")}</p>
           </div>
-          <button className="btn round small" onClick={onClose} aria-label="Close">
+          <button className="btn round small" onClick={onClose} aria-label={t("close")}>
             <IClose />
           </button>
         </div>
@@ -51,7 +55,9 @@ export default function Overview({ plan, current, doneUpTo, onPick, onClose }: {
                 </span>
               )}
               <Thumb id={id} plan={plan} mode={{ kind: "step", index: i }} w={260} h={190} className="page-thumb" />
-              <span className="page-title">{s.title}</span>
+              <span className="page-title" lang={stepLang}>
+                {s.title}
+              </span>
             </motion.button>
           ))}
         </div>
