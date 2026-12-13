@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import type { ProductSpec } from "@/lib/types";
 import { buildPlan } from "@/lib/plan";
 import { slugify } from "@/lib/search";
@@ -22,18 +23,13 @@ interface Page {
 }
 
 type Stage = "reading" | "planning" | "checking" | "fixing";
-type Err = "key" | "credits" | "busy" | "unreadable" | "failed" | "pages";
+// each error's words are in the messages (scan.errors)
+const ERRORS = ["key", "credits", "busy", "unreadable", "failed", "pages"] as const;
+type Err = (typeof ERRORS)[number];
 
-const ERRORS: Record<Err, string> = {
-  key: "Together AI didn't accept your key. Check it and try again.",
-  credits: "Your Together AI account is out of credits. Top it up, then try again.",
-  busy: "Too many scans at once. Give it a minute, then try again.",
-  unreadable: "We couldn't read those photos. Try bright, flat, straight on shots of each page.",
-  failed: "Something went wrong while drawing your guide. Try again.",
-  pages: "Those photos didn't come through. Add them again.",
-};
 
 export default function Scanner() {
+  const t = useTranslations("scan");
   const router = useRouter();
   const key = useSyncExternalStore(subscribeKey, getUserKey, () => "");
   const [pages, setPages] = useState<Page[]>([]);
@@ -140,7 +136,7 @@ export default function Scanner() {
     } catch (e) {
       if (c.signal.aborted) return;
       const code = (e as Error).message as Err;
-      setErr(code in ERRORS ? code : "failed");
+      setErr(ERRORS.includes(code) ? code : "failed");
       if (code === "key") keyBox.current?.edit();
     } finally {
       setBusy(false);
@@ -170,8 +166,8 @@ export default function Scanner() {
   return (
     <div className="scan">
       <header className="scan-head">
-        <h1>Scan a paper manual</h1>
-        <p className="lead">For furniture that isn&apos;t from IKEA. Photograph the manual and Together AI turns it into a step by step guide in 3D.</p>
+        <h1>{t("title")}</h1>
+        <p className="lead">{t("lead")}</p>
       </header>
 
       <AnimatePresence mode="wait" initial={false}>
@@ -180,7 +176,7 @@ export default function Scanner() {
             <section className="sf-row">
               <span className="sf-n">1</span>
               <div className="sf-body">
-                <h2>Your Together AI key</h2>
+                <h2>{t("keyTitle")}</h2>
                 <KeyBox value={key} api={keyBox} />
               </div>
             </section>
@@ -188,8 +184,8 @@ export default function Scanner() {
             <section className="sf-row">
               <span className="sf-n">2</span>
               <div className="sf-body">
-                <h2>Photos of the manual</h2>
-                <p className="sf-help">Just the cover works. Every page gives an exact match.</p>
+                <h2>{t("photosTitle")}</h2>
+                <p className="sf-help">{t("photosHelp")}</p>
                 <div
                   className={"drop" + (drag ? " over" : "") + (pages.length ? " has" : "")}
                   onDragOver={(e) => {
@@ -207,10 +203,10 @@ export default function Scanner() {
                     <div className="drop-empty">
                       <ManualArt />
                       <p>
-                        Drop photos here, or <button onClick={() => files.current?.click()}>choose them</button>
+                        {t.rich("drop", { choose: (c) => <button onClick={() => files.current?.click()}>{c}</button> })}
                       </p>
                       <button className="btn ghost cam-only" onClick={() => cam.current?.click()}>
-                        <ICamera size={18} /> Take a photo
+                        <ICamera size={18} /> {t("takePhoto")}
                       </button>
                     </div>
                   ) : (
@@ -219,9 +215,9 @@ export default function Scanner() {
                         {pages.map((p, i) => (
                           <motion.li key={p.id} layout initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.9 }} transition={{ duration: 0.22 }}>
                             {/* eslint-disable-next-line @next/next/no-img-element */}
-                            <img src={p.url} alt={`Page ${i + 1}`} />
+                            <img src={p.url} alt={t("page", { n: i + 1 })} />
                             <span className="pg-n">{i + 1}</span>
-                            <button className="pg-x" onClick={() => setPages((x) => x.filter((y) => y.id !== p.id))} aria-label={`Remove page ${i + 1}`}>
+                            <button className="pg-x" onClick={() => setPages((x) => x.filter((y) => y.id !== p.id))} aria-label={t("removePage", { n: i + 1 })}>
                               <IClose size={14} />
                             </button>
                           </motion.li>
@@ -231,9 +227,9 @@ export default function Scanner() {
                         <li className="pg-add">
                           <button onClick={() => files.current?.click()}>
                             <IPlus size={20} />
-                            <span>Add</span>
+                            <span>{t("add")}</span>
                           </button>
-                          <button className="cam-only" onClick={() => cam.current?.click()} aria-label="Take a photo">
+                          <button className="cam-only" onClick={() => cam.current?.click()} aria-label={t("takePhoto")}>
                             <ICamera size={20} />
                           </button>
                         </li>
@@ -244,7 +240,7 @@ export default function Scanner() {
                 <input ref={files} type="file" accept="image/*" multiple hidden onChange={(e) => e.target.files && addFiles(e.target.files).then(() => (e.target.value = ""))} />
                 <input ref={cam} type="file" accept="image/*" capture="environment" hidden onChange={(e) => e.target.files && addFiles(e.target.files).then(() => (e.target.value = ""))} />
                 <p className="sf-tip">
-                  <IImage size={15} /> Got a PDF? Screenshots of its pages work too. Up to {MAX_PAGES} pages.
+                  <IImage size={15} /> {t("pdfTip", { max: MAX_PAGES })}
                 </p>
               </div>
             </section>
@@ -253,19 +249,19 @@ export default function Scanner() {
               <span className="sf-n">3</span>
               <div className="sf-body">
                 <h2>
-                  What is it? <span>Optional</span>
+                  {t("whatIsIt")} <span>{t("optional")}</span>
                 </h2>
-                <input className="sf-input" value={hint} onChange={(e) => setHint(e.target.value.slice(0, 80))} placeholder="Like “record player stand from Nordwood”" />
+                <input className="sf-input" value={hint} onChange={(e) => setHint(e.target.value.slice(0, 80))} placeholder={t("hintPlaceholder")} />
               </div>
             </section>
 
             <AnimatePresence>
               {err && (
                 <motion.p className="scan-err" role="alert" initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }}>
-                  {ERRORS[err]}
+                  {t(`errors.${err}`)}
                   {err === "credits" && (
                     <a href="https://api.together.ai/settings/billing" target="_blank" rel="noreferrer">
-                      Billing <IExternal size={13} />
+                      {t("billing")} <IExternal size={13} />
                     </a>
                   )}
                 </motion.p>
@@ -274,10 +270,10 @@ export default function Scanner() {
 
             <div className="scan-go">
               <button className="btn primary big" onClick={start}>
-                <span>{!key ? "Add your key to start" : pages.length ? `Make my guide from ${pages.length} ${pages.length === 1 ? "photo" : "photos"}` : "Add photos to start"}</span>
+                <span>{!key ? t("go.noKey") : pages.length ? t("go.make", { count: pages.length }) : t("go.noPhotos")}</span>
                 <IArrowRight />
               </button>
-              <p>Takes about a minute. Uses your Together AI credits, usually a few cents.</p>
+              <p>{t("goNote")}</p>
             </div>
           </motion.div>
         ) : (
@@ -289,15 +285,16 @@ export default function Scanner() {
                 </motion.div>
                 <div className="sw-done-text">
                   <span className="sw-ok">
-                    <ICheck size={16} strokeWidth={2.6} /> Guide ready
+                    <ICheck size={16} strokeWidth={2.6} /> {t("done.ready")}
                   </span>
                   <h2>{result.spec.name}</h2>
                   <p>
-                    {[result.spec.brand, result.spec.variant].filter(Boolean).join(", ")}. {plan.steps.length} steps, {plan.parts.reduce((s, p) => s + p.qty, 0)} parts, about {result.spec.minutes} minutes.
+                    {[result.spec.brand, result.spec.variant].filter(Boolean).join(", ")}.{" "}
+                    {t("done.summary", { steps: plan.steps.length, parts: plan.parts.reduce((s, p) => s + p.qty, 0), minutes: result.spec.minutes })}
                   </p>
                   <div className="sw-actions">
                     <button className="btn primary" onClick={() => router.push(`/build/${result.slug}`)}>
-                      Start building <IArrowRight size={18} />
+                      {t("done.start")} <IArrowRight size={18} />
                     </button>
                     <button
                       className="btn ghost"
@@ -307,10 +304,10 @@ export default function Scanner() {
                         setHint("");
                       }}
                     >
-                      Scan another
+                      {t("done.another")}
                     </button>
                   </div>
-                  <p className="sw-note">Saved in this browser. Check each step against your paper manual.</p>
+                  <p className="sw-note">{t("done.note")}</p>
                 </div>
               </div>
             ) : (
@@ -335,7 +332,7 @@ export default function Scanner() {
                         {reading && <span className="sw-scanline" />}
                         {p.read && (
                           <span className="sw-tag">
-                            <ICheck size={12} strokeWidth={3} /> {p.label ?? "Read"}
+                            <ICheck size={12} strokeWidth={3} /> {p.label ?? t("live.read")}
                           </span>
                         )}
                       </motion.div>
@@ -343,16 +340,16 @@ export default function Scanner() {
                   })}
                 </div>
                 <ol className="sw-steps" aria-live="polite">
-                  <Row on={stage === "reading"} done={!!stage && stage !== "reading"} title={`Reading ${pages.length} ${pages.length === 1 ? "page" : "pages"}`} note={stage === "reading" ? `${read} of ${pages.length}` : found.name ? `Found ${found.name}${found.brand ? ` by ${found.brand}` : ""}` : undefined} />
-                  <Row on={stage === "planning"} done={stage === "checking" || stage === "fixing"} title="Working out the parts and steps" note={found.parts ? `${found.parts} parts, ${found.steps} steps` : stage === "planning" ? "The longest part" : undefined} />
-                  <Row on={stage === "checking" || stage === "fixing"} done={false} title="Checking it all fits" note={stage === "fixing" ? "Fixing a few joints" : undefined} />
+                  <Row on={stage === "reading"} done={!!stage && stage !== "reading"} title={t("live.reading", { count: pages.length })} note={stage === "reading" ? t("live.readOf", { read, total: pages.length }) : found.name ? (found.brand ? t("live.foundBy", { name: found.name, brand: found.brand }) : t("live.found", { name: found.name })) : undefined} />
+                  <Row on={stage === "planning"} done={stage === "checking" || stage === "fixing"} title={t("live.planning")} note={found.parts ? t("live.counts", { parts: found.parts, steps: found.steps ?? 0 }) : stage === "planning" ? t("live.longest") : undefined} />
+                  <Row on={stage === "checking" || stage === "fixing"} done={false} title={t("live.checking")} note={stage === "fixing" ? t("live.fixing") : undefined} />
                 </ol>
                 <div className="sw-foot">
                   <span>
                     {Math.floor(elapsed / 60)}:{String(elapsed % 60).padStart(2, "0")}
                   </span>
                   <button className="btn ghost sm" onClick={cancel}>
-                    Cancel
+                    {t("cancel")}
                   </button>
                 </div>
               </div>
@@ -362,7 +359,7 @@ export default function Scanner() {
       </AnimatePresence>
 
       <p className="scan-privacy">
-        <ILock size={14} /> Your key and photos go straight to Together AI for this scan. We don&apos;t keep them. The finished guide is saved only in this browser.
+        <ILock size={14} /> {t("privacy")}
       </p>
     </div>
   );
@@ -387,6 +384,7 @@ function Row({ on, done, title, note }: { on: boolean; done: boolean; title: str
 }
 
 function KeyBox({ value, api }: { value: string; api: React.RefObject<{ edit: () => void } | null> }) {
+  const t = useTranslations("scan.key");
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState("");
   const [state, setState] = useState<"idle" | "checking" | "bad" | "offline">("idle");
@@ -428,14 +426,14 @@ function KeyBox({ value, api }: { value: string; api: React.RefObject<{ edit: ()
           <IKey size={17} />
         </span>
         <span className="key-text">
-          <b>Key saved</b>
-          <span>Ending in {value.slice(-4)}{state === "offline" ? ". We couldn't check it just now." : ""}</span>
+          <b>{t("saved")}</b>
+          <span>{state === "offline" ? t("endingOffline", { last: value.slice(-4) }) : t("ending", { last: value.slice(-4) })}</span>
         </span>
         <button className="link-btn" onClick={() => api.current?.edit()}>
-          Change
+          {t("change")}
         </button>
         <button className="link-btn" onClick={() => setUserKey("")}>
-          Remove
+          {t("remove")}
         </button>
       </div>
     );
@@ -458,13 +456,13 @@ function KeyBox({ value, api }: { value: string; api: React.RefObject<{ edit: ()
             setDraft(e.target.value);
             setState("idle");
           }}
-          placeholder="Paste your key"
-          aria-label="Together AI API key"
+          placeholder={t("placeholder")}
+          aria-label={t("inputLabel")}
           autoComplete="off"
           spellCheck={false}
         />
         <button className="btn primary sm" type="submit" disabled={!draft.trim() || state === "checking"}>
-          {state === "checking" ? "Checking" : "Save"}
+          {state === "checking" ? t("checking") : t("save")}
         </button>
         {value && (
           <button
@@ -476,18 +474,18 @@ function KeyBox({ value, api }: { value: string; api: React.RefObject<{ edit: ()
               setState("idle");
             }}
           >
-            Cancel
+            {t("cancel")}
           </button>
         )}
       </form>
       <p className={"sf-help" + (state === "bad" ? " bad" : "")}>
         {state === "bad" ? (
-          "Together AI didn't accept that key. Copy it again from your dashboard."
+          t("bad")
         ) : (
           <>
-            Scanning runs on your own key, so you control the cost.{" "}
+            {t("own")}{" "}
             <a href={KEY_URL} target="_blank" rel="noreferrer">
-              Get a key <IExternal size={12} />
+              {t("get")} <IExternal size={12} />
             </a>
           </>
         )}

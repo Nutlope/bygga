@@ -1,6 +1,7 @@
 import { PRODUCTS, catalogEntry, toSpec, type CatalogEntry } from "./catalog";
 import { fold } from "./fold";
 import { articleNo, articleSlug, isGuardedName, loadArticles } from "./ikea";
+import { otherNames } from "@/i18n/products";
 import { KIND_DEFAULT_SIZE, KIND_LABELS, specFor, type Kind } from "./products";
 import type { Archetype, ProductSpec } from "./types";
 
@@ -135,7 +136,8 @@ function index(): Row[] {
   if (rows) return rows;
   rows = PRODUCTS.map((e) => {
     const name = fold(e.name);
-    const hay = fold([e.name, e.variant, e.category, ...(e.keywords ?? [])].join(" "));
+    // the product's names in every language too: "bücherregal" finds BILLY whatever the visitor's language
+    const hay = fold([e.name, e.variant, e.category, ...(e.keywords ?? []), ...otherNames(e.slug, e.category)].join(" "));
     const padded = ` ${fold(e.category)} ${hay} `;
     const kids = / (children s|childrens|kids|junior|baby|highchair|cot|changing) /.test(padded);
     const r = { e, name, nameKey: name.replace(/\s+/g, ""), nameWords: name.split(" "), words: hay.split(" "), padded, kids };

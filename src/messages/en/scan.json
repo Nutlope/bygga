@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "title": "Scan a manual | Bygga",
+    "description": "Photograph any assembly manual and Together AI turns it into a step by step guide in 3D."
+  },
+  "title": "Scan a paper manual",
+  "lead": "For furniture that isn't from IKEA. Photograph the manual and Together AI turns it into a step by step guide in 3D.",
+  "keyTitle": "Your Together AI key",
+  "photosTitle": "Photos of the manual",
+  "photosHelp": "Just the cover works. Every page gives an exact match.",
+  "drop": "Drop photos here, or <choose>choose them</choose>",
+  "takePhoto": "Take a photo",
+  "page": "Page {n}",
+  "removePage": "Remove page {n}",
+  "add": "Add",
+  "pdfTip": "Got a PDF? Screenshots of its pages work too. Up to {max} pages.",
+  "whatIsIt": "What is it?",
+  "optional": "Optional",
+  "hintPlaceholder": "Like “record player stand from Nordwood”",
+  "errors": {
+    "key": "Together AI didn't accept your key. Check it and try again.",
+    "credits": "Your Together AI account is out of credits. Top it up, then try again.",
+    "busy": "Too many scans at once. Give it a minute, then try again.",
+    "unreadable": "We couldn't read those photos. Try bright, flat, straight on shots of each page.",
+    "failed": "Something went wrong while drawing your guide. Try again.",
+    "pages": "Those photos didn't come through. Add them again."
+  },
+  "billing": "Billing",
+  "go": {
+    "noKey": "Add your key to start",
+    "make": "Make my guide from {count, plural, one {# photo} other {# photos}}",
+    "noPhotos": "Add photos to start"
+  },
+  "goNote": "Takes about a minute. Uses your Together AI credits, usually a few cents.",
+  "done": {
+    "ready": "Guide ready",
+    "summary": "{steps} steps, {parts} parts, about {minutes} minutes.",
+    "start": "Start building",
+    "another": "Scan another",
+    "note": "Saved in this browser. Check each step against your paper manual."
+  },
+  "live": {
+    "read": "Read",
+    "reading": "Reading {count, plural, one {# page} other {# pages}}",
+    "readOf": "{read} of {total}",
+    "found": "Found {name}",
+    "foundBy": "Found {name} by {brand}",
+    "planning": "Working out the parts and steps",
+    "counts": "{parts} parts, {steps} steps",
+    "longest": "The longest part",
+    "checking": "Checking it all fits",
+    "fixing": "Fixing a few joints"
+  },
+  "cancel": "Cancel",
+  "privacy": "Your key and photos go straight to Together AI for this scan. We don't keep them. The finished guide is saved only in this browser.",
+  "key": {
+    "saved": "Key saved",
+    "ending": "Ending in {last}",
+    "endingOffline": "Ending in {last}. We couldn't check it just now.",
+    "change": "Change",
+    "remove": "Remove",
+    "placeholder": "Paste your key",
+    "inputLabel": "Together AI API key",
+    "checking": "Checking",
+    "save": "Save",
+    "cancel": "Cancel",
+    "bad": "Together AI didn't accept that key. Copy it again from your dashboard.",
+    "own": "Scanning runs on your own key, so you control the cost.",
+    "get": "Get a key"
+  }
+}

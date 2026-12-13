@@ -1,0 +1,47 @@
+{
+  "home": "Bygga home",
+  "locale": {
+    "label": "Language"
+  },
+  "nav": {
+    "label": "Main",
+    "browse": "Browse",
+    "workshop": "Workshop"
+  },
+  "github": {
+    "star": "Star",
+    "label": "Star Bygga on GitHub",
+    "labelStars": "Star Bygga on GitHub, {count, plural, one {# star} other {# stars}} so far"
+  },
+  "footer": {
+    "tagline": "Assembly guides you can turn around, hear out loud and follow with your hands full. Free and open source.",
+    "label": "Footer",
+    "build": "Build",
+    "allGuides": "All guides",
+    "workshop": "Workshop",
+    "scan": "Scan a manual",
+    "project": "Project",
+    "source": "Source code",
+    "privacy": "Privacy and terms",
+    "credit": "Built by <a></a> and <b></b>",
+    "disclaimer": "Bygga is an independent, unofficial project. It is not affiliated with, sponsored or endorsed by Inter IKEA Systems B.V. or any IKEA company. IKEA and IKEA product names are trademarks of their owners.",
+    "poweredBy": "Powered by"
+  },
+  "notFound": {
+    "meta": "Page not found | Bygga",
+    "title": "This page isn't in the box",
+    "lead": "The link may be old. Type the name from your box instead, or browse every guide.",
+    "all": "All guides"
+  },
+  "error": {
+    "title": "A part didn't fit",
+    "lead": "Something went wrong on our side. Your progress is saved on this device.",
+    "retry": "Try again",
+    "back": "Back to search"
+  },
+  "duration": {
+    "minutes": "{m} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min"
+  }
+}

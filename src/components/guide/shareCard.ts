@@ -62,7 +62,12 @@ function mark(ctx: CanvasRenderingContext2D, cx: number, cy: number, r: number) 
 }
 
 /** A 4:5 picture of the finished piece, sized for a post on X or a story. */
-export async function buildCard(plan: Plan, key: string, stat: string): Promise<Blob | null> {
+/** The card's own words, in the visitor's language. */
+export type CardText = { built: string; tagline: (host: string) => string };
+
+const EN_CARD: CardText = { built: "I BUILT", tagline: (host) => `Step by step in 3D, ${host}` };
+
+export async function buildCard(plan: Plan, key: string, stat: string, text: CardText = EN_CARD): Promise<Blob | null> {
   try {
     await document.fonts?.ready;
     const art = await shot(`card:${key}`, plan, { kind: "assembled" }, 900, 760);
@@ -108,7 +113,7 @@ export async function buildCard(plan: Plan, key: string, stat: string): Promise<
     ctx.fillStyle = "#8a877f";
     ctx.font = `600 30px ${body}`;
     ctx.letterSpacing = "4px";
-    ctx.fillText("I BUILT", 110, 950);
+    ctx.fillText(text.built, 110, 950);
     ctx.letterSpacing = "0px";
     ctx.fillStyle = "#121212";
     fit(ctx, plan.spec.name, W - 220, 132, display, 800);
@@ -135,7 +140,7 @@ export async function buildCard(plan: Plan, key: string, stat: string): Promise<
     ctx.font = `500 26px ${body}`;
     const host = location.host.replace(/^www\./, "");
     ctx.textAlign = "right";
-    ctx.fillText(`Step by step in 3D, ${host}`, W - 110, 1280);
+    ctx.fillText(text.tagline(host), W - 110, 1280);
     ctx.textAlign = "left";
 
     return await new Promise<Blob | null>((r) => c.toBlob(r, "image/png"));

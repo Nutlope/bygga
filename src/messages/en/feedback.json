@@ -1,0 +1,38 @@
+{
+  "give": "Give feedback",
+  "button": "Feedback",
+  "title": "Send feedback",
+  "close": "Close",
+  "about": "What is it about?",
+  "topics": {
+    "looks": "Model looks off",
+    "size": "Wrong size",
+    "steps": "Steps unclear",
+    "bug": "Something broke",
+    "idea": "Idea"
+  },
+  "hints": {
+    "none": "What did you notice?",
+    "looks": "What looks different from the real one?",
+    "size": "Which size is off, and what does your box say?",
+    "steps": "Which step lost you?",
+    "bug": "What happened, and what did you expect?",
+    "idea": "What would make this better?"
+  },
+  "step": "Step {n}",
+  "phase": {
+    "cover": "Overview",
+    "tools": "Tools",
+    "parts": "Parts",
+    "done": "Done"
+  },
+  "sent": "Thanks, it's with us.",
+  "sentNote": "We read every note, and fix the guides people flag first.",
+  "yours": "Your feedback",
+  "email": "Email, if you'd like a reply (optional)",
+  "emailLabel": "Email (optional)",
+  "failed": "Couldn't send. Check your connection and try again.",
+  "privacy": "No account needed. We only see what you write here.",
+  "sending": "Sending",
+  "send": "Send"
+}

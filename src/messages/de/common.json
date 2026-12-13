@@ -1,0 +1,47 @@
+{
+  "home": "Bygga Startseite",
+  "locale": {
+    "label": "Sprache"
+  },
+  "nav": {
+    "label": "Hauptmenü",
+    "browse": "Stöbern",
+    "workshop": "Werkstatt"
+  },
+  "github": {
+    "star": "Star",
+    "label": "Bygga auf GitHub einen Stern geben",
+    "labelStars": "Bygga auf GitHub einen Stern geben, bisher {count, plural, one {# Stern} other {# Sterne}}"
+  },
+  "footer": {
+    "tagline": "Montageanleitungen, die du drehen, dir vorlesen lassen und mit vollen Händen befolgen kannst. Kostenlos und Open Source.",
+    "label": "Fußzeile",
+    "build": "Aufbauen",
+    "allGuides": "Alle Anleitungen",
+    "workshop": "Werkstatt",
+    "scan": "Anleitung scannen",
+    "project": "Projekt",
+    "source": "Quellcode",
+    "privacy": "Datenschutz und Nutzungsbedingungen (englisch)",
+    "credit": "Gebaut von <a></a> und <b></b>",
+    "disclaimer": "Bygga ist ein unabhängiges, inoffizielles Projekt. Es steht in keiner Verbindung zu Inter IKEA Systems B.V. oder einem IKEA-Unternehmen und wird von diesen weder gesponsert noch unterstützt. IKEA und IKEA-Produktnamen sind Marken ihrer jeweiligen Inhaber.",
+    "poweredBy": "Powered by"
+  },
+  "notFound": {
+    "meta": "Seite nicht gefunden | Bygga",
+    "title": "Diese Seite ist nicht im Karton",
+    "lead": "Der Link ist vielleicht veraltet. Gib stattdessen den Namen von deinem Karton ein oder stöbere in allen Anleitungen.",
+    "all": "Alle Anleitungen"
+  },
+  "error": {
+    "title": "Ein Teil hat nicht gepasst",
+    "lead": "Bei uns ist etwas schiefgelaufen. Dein Fortschritt ist auf diesem Gerät gespeichert.",
+    "retry": "Nochmal versuchen",
+    "back": "Zurück zur Suche"
+  },
+  "duration": {
+    "minutes": "{m} Min.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m} Min."
+  }
+}

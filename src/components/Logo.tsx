@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { useTranslations } from "next-intl";
+import { Link } from "@/i18n/navigation";
 
 const HEX = "M16 6.2 L24.5 11.1 L24.5 20.9 L16 25.8 L7.5 20.9 L7.5 11.1 Z";
 
@@ -21,8 +22,9 @@ export function Wordmark({ className }: { className?: string }) {
 }
 
 export default function Logo({ href = "/", compact, size = 26 }: { href?: string; compact?: boolean; size?: number }) {
+  const t = useTranslations("common");
   return (
-    <Link href={href} className="logo" aria-label="Bygga home">
+    <Link href={href} className="logo" aria-label={t("home")}>
       <LogoMark size={size} />
       {!compact && <Wordmark />}
     </Link>

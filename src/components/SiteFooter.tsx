@@ -1,4 +1,6 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import NextLink from "next/link";
+import { Link } from "@/i18n/navigation";
 import Logo from "./Logo";
 import { Crew } from "./art/Figure";
 import { IArrowOut } from "./art/Icons";
@@ -11,53 +13,61 @@ const CREW = [
 ];
 const x = (handle: string) => `https://x.com/${handle}`;
 
-export default function SiteFooter() {
+export default async function SiteFooter() {
+  const t = await getTranslations("common.footer");
   return (
     <footer className="site-foot">
       <div className="foot-card">
         <div className="foot-brand">
           <Logo size={30} />
-          <p>Assembly guides you can turn around, hear out loud and follow with your hands full. Free and open source.</p>
+          <p>{t("tagline")}</p>
         </div>
 
-        <nav className="foot-cols" aria-label="Footer">
+        <nav className="foot-cols" aria-label={t("label")}>
           <div>
-            <h2>Build</h2>
-            <Link href="/browse">All guides</Link>
-            <Link href="/builds">Workshop</Link>
-            {SCAN_ENABLED && <Link href="/scan">Scan a manual</Link>}
+            <h2>{t("build")}</h2>
+            <Link href="/browse">{t("allGuides")}</Link>
+            <Link href="/builds">{t("workshop")}</Link>
+            {SCAN_ENABLED && <Link href="/scan">{t("scan")}</Link>}
           </div>
           <div>
-            <h2>Project</h2>
+            <h2>{t("project")}</h2>
             <a href={GITHUB_URL} target="_blank" rel="noreferrer">
-              Source code <IArrowOut size={14} />
+              {t("source")} <IArrowOut size={14} />
             </a>
             <a href="https://togetherai.link/" target="_blank" rel="noreferrer">
               Together AI <IArrowOut size={14} />
             </a>
-            <Link href="/privacy">Privacy and terms</Link>
+            {/* English only (ENGLISH_ONLY): a plain link, so the visitor keeps their language for the rest of the site */}
+            <NextLink href="/privacy" hrefLang="en">
+              {t("privacy")}
+            </NextLink>
           </div>
         </nav>
 
         <div className="foot-credit">
           <Crew names="Hassan & Youssef" size={128} className="foot-crew" />
           <p className="foot-credit-text">
-            Built by{" "}
-            <a href={x(CREW[0].handle)} target="_blank" rel="noreferrer">
-              {CREW[0].name}
-            </a>{" "}
-            and{" "}
-            <a href={x(CREW[1].handle)} target="_blank" rel="noreferrer">
-              {CREW[1].name}
-            </a>
+            {t.rich("credit", {
+              a: () => (
+                <a href={x(CREW[0].handle)} target="_blank" rel="noreferrer">
+                  {CREW[0].name}
+                </a>
+              ),
+              b: () => (
+                <a href={x(CREW[1].handle)} target="_blank" rel="noreferrer">
+                  {CREW[1].name}
+                </a>
+              ),
+            })}
           </p>
         </div>
       </div>
 
       <div className="foot-base">
-        <p>Bygga is an independent, unofficial project. It is not affiliated with, sponsored or endorsed by Inter IKEA Systems B.V. or any IKEA company. IKEA and IKEA product names are trademarks of their owners.</p>
+        <p>{t("disclaimer")}</p>
         <a className="foot-powered" href="https://togetherai.link/" target="_blank" rel="noreferrer">
-          <span>Powered by</span>
+          <span>{t("poweredBy")}</span>
           <TogetherWordmark height={19} className="tg-word" />
         </a>
       </div>

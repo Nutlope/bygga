@@ -254,7 +254,7 @@ export interface ProductSpec {
   watchOut?: string[];
   source: "catalog" | "ai" | "guess" | "scan";
   slug?: string;
-  variants?: { label: string; slug: string }[];
+  variants?: { label: string; slug: string; depth?: number }[]; // depth (cm) when two variants share width and height
   siblings?: { label: string; slug: string }[];
   row?: { n: number; join?: boolean; of?: string; slide?: number; units?: RowUnit[] }; // several identical units side by side, built one after another, with sliding doors across them all
 }
