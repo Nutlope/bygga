@@ -983,8 +983,9 @@ export class Stage {
       return { l, t, aw, ah, s: Math.max((maxR - minR) / aw, (maxU - minU) / ah, 0.05) };
     };
     // the fittings box covers the top left: keep the drawing either below it or to its right
+    // (only on the live stage: an offscreen drawing has no box, and a small one would be pushed out of its own frame)
     const starts: [number, number][] = [[mL, mT]];
-    if (k === "step" && this.cornerItems) {
+    if (k === "step" && this.cornerItems && !this.opts.offscreen) {
       const boxH = (mob ? 128 : 200) + m.t, boxW = (mob ? 34 + this.cornerItems * 48 : 46 + this.cornerItems * 62) + m.l;
       starts.splice(0, 1, [mL, Math.max(mT, boxH)], [Math.max(mL, boxW), mT]);
     }
