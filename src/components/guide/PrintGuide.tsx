@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import { usePlanText } from "./planText";
+import { useProducts } from "@/i18n/useProducts";
+import { useLocale, useTranslations } from "next-intl";
+import { Link, getPathname } from "@/i18n/navigation";
 import type { Plan } from "@/lib/types";
 import { catalogSpec } from "@/lib/catalog";
 import { buildPlan } from "@/lib/plan";
@@ -11,15 +14,17 @@ import { useMounted } from "@/lib/useMounted";
 import Thumb from "../Thumb";
 import { LogoMark } from "../Logo";
 import { HwArt } from "../art/Hardware";
-import { TOOL_INFO, ToolArt } from "../art/Tools";
+import { ToolArt } from "../art/Tools";
 import { IArrowLeft, IPeople, IPrint } from "../art/Icons";
-import { fmtMin } from "./CoverPanel";
+import { useMinutes } from "@/i18n/useMinutes";
 import { SITE_URL } from "@/lib/site";
+import { useLabels } from "./labels";
 
 const PER_PAGE = 6;
 
 /** The whole guide on A4: what's in the box first, then six steps to a page, like the paper manual. */
 export default function PrintGuide({ slug }: { slug: string }) {
+  const t = useTranslations("guide.print");
   const mounted = useMounted();
   const plan = useMemo(() => {
     const spec = catalogSpec(slug) ?? (mounted ? (cachedSpec(slug) ?? loadProgress(slug)?.spec ?? null) : null);
@@ -36,7 +41,7 @@ export default function PrintGuide({ slug }: { slug: string }) {
       <div className="print-doc">
         <div className="print-bar">
           <Link href={`/build/${slug}`} className="btn ghost">
-            <IArrowLeft size={18} /> Open the guide first
+            <IArrowLeft size={18} /> {t("openFirst")}
           </Link>
         </div>
       </div>
@@ -45,6 +50,15 @@ export default function PrintGuide({ slug }: { slug: string }) {
 }
 
 function Doc({ plan, slug }: { plan: Plan; slug: string }) {
+  const tr = useTranslations("guide.print");
+  const fmtMin = useMinutes();
+  const products = useProducts();
+  const tg = useTranslations("guide");
+  const label = useLabels();
+  const locale = useLocale();
+  // a generated string not translated yet is English
+  const text = usePlanText();
+  const english = locale !== "en" && !text.all(plan.steps.map((x) => x.title));
   const s = plan.spec;
   const t = totals(plan);
   const root = useRef<HTMLDivElement>(null);
@@ -63,44 +77,44 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
   const total = plan.steps.length;
   const done = ready >= total;
   const tools = plan.tools.filter((x) => !x.included);
-  const url = `${SITE_URL.replace(/^https?:\/\//, "")}/build/${slug}`;
+  const url = SITE_URL.replace(/^https?:\/\//, "") + getPathname({ href: `/build/${slug}`, locale });
   const id = "print:" + s.name + s.variant;
 
   return (
     <div className="print-doc" ref={root}>
       <div className="print-bar">
-        <Link href={`/build/${slug}`} className="btn round small" aria-label="Back to the guide">
+        <Link href={`/build/${slug}`} className="btn round small" aria-label={tr("back")}>
           <IArrowLeft size={18} />
         </Link>
-        <span className="print-status">{done ? `${pages.length + 1} pages, ready to print` : `Drawing step ${Math.min(total, ready + 1)} of ${total}`}</span>
+        <span className="print-status">{done ? tr("ready", { pages: pages.length + 1 }) : tr("drawing", { n: Math.min(total, ready + 1), total })}</span>
         <button className="btn primary" onClick={() => window.print()} disabled={!done}>
-          <IPrint size={18} /> Print
+          <IPrint size={18} /> {tr("print")}
         </button>
       </div>
 
       <section className="print-page cover-page">
         <header className="pp-head">
           <LogoMark size={28} />
-          <span>Assembly guide</span>
+          <span>{tr("header")}</span>
         </header>
         <h1>{s.name}</h1>
-        <p className="pp-variant">{s.variant}</p>
+        <p className="pp-variant">{products.variant(s.slug, s.variant)}</p>
         <p className="pp-facts">
-          {fmtMin(s.minutes)} &middot; {s.people === 2 ? "two people" : "one person"} &middot; {total} steps &middot; {t.panels} panels &middot; {t.fittings} fittings
+          {tr("facts", { time: fmtMin(s.minutes), people: s.people === 2 ? "two" : "one", steps: total, panels: t.panels, fittings: t.fittings })}
         </p>
         <div className="pp-hero">
           <Thumb id={id} plan={plan} mode={{ kind: "assembled" }} w={640} h={420} />
         </div>
         {tools.length > 0 && (
           <>
-            <h2>Tools</h2>
+            <h2>{tr("tools")}</h2>
             <ul className="pp-tools">
               {tools.map((x) => (
                 <li key={x.id}>
                   <ToolArt id={x.id} size={44} />
                   <span>
-                    {TOOL_INFO[x.id].name}
-                    {x.optional ? " (nice to have)" : ""}
+                    {label.tool(x.id)}
+                    {x.optional ? tr("niceToHave") : ""}
                   </span>
                 </li>
               ))}
@@ -109,21 +123,21 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
         )}
         <div className="pp-cols">
           <div>
-            <h2>Panels</h2>
+            <h2>{tr("panels")}</h2>
             <ul className="pp-parts">
               {plan.parts
                 .filter((p) => !p.extra)
                 .map((p) => (
                   <li key={p.id}>
                     <b className="pp-label">{p.label}</b>
-                    <span>{p.name}</span>
+                    <span lang={text.lang(p.name)}>{text.t(p.name)}</span>
                     <em>{p.qty}&times;</em>
                   </li>
                 ))}
             </ul>
           </div>
           <div>
-            <h2>Fittings</h2>
+            <h2>{tr("fittings")}</h2>
             <ul className="pp-hw">
               {plan.hardware.map((h) => (
                 <li key={h.id}>
@@ -131,8 +145,8 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
                     <HwArt kind={h.kind} len={h.len} dia={h.dia} fit={36} />
                   </span>
                   <span>
-                    {h.name} <small>{h.spec}</small>
-                    {h.notIncluded ? <small> (not in the box)</small> : null}
+                    {label.hw(h)} <small>{h.spec}</small>
+                    {h.notIncluded ? <small>{tr("notInBox")}</small> : null}
                   </span>
                   <em>{h.qty}&times;</em>
                 </li>
@@ -141,8 +155,11 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
           </div>
         </div>
         <footer className="pp-foot">
-          <span>Follow it in 3D, read out loud: {url}</span>
-          <span>Not affiliated with IKEA. Check each step against the paper manual.</span>
+          <span>{tr("follow", { url })}</span>
+          <span>
+            {english && `${tg("stepsEnglish")} `}
+            {tr("disclaimer")}
+          </span>
         </footer>
       </section>
 
@@ -167,15 +184,15 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
                       </span>
                     )}
                     {st.people === 2 && (
-                      <span className="ps-two" title="Two people">
+                      <span className="ps-two" title={tr("two")}>
                         <IPeople size={18} />
                       </span>
                     )}
                   </div>
                   <Thumb id={id} plan={plan} mode={{ kind: "step", index: i }} w={520} h={360} className="ps-art" />
                   <p className="ps-title">
-                    {st.title}
-                    {st.repeat && st.repeat > 1 ? ` (do this ${st.repeat} times)` : ""}
+                    <span lang={text.lang(st.title)}>{text.t(st.title)}</span>
+                    {st.repeat && st.repeat > 1 ? tr("repeat", { count: st.repeat }) : ""}
                   </p>
                 </article>
               );
@@ -183,7 +200,7 @@ function Doc({ plan, slug }: { plan: Plan; slug: string }) {
           </div>
           <footer className="pp-foot">
             <span>
-              {s.name}, {s.variant}
+              {s.name}, {products.variant(s.slug, s.variant)}
             </span>
             <span>
               {p + 2} / {pages.length + 1}

@@ -1,8 +1,10 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import Link from "next/link";
+import { useProducts } from "@/i18n/useProducts";
+import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
+import { useTranslations } from "next-intl";
 import { POPULAR, articleNo, fold, kindOf, loadArticles, searchCatalog, searchText, slugify } from "@/lib/search";
 import { articleSlug } from "@/lib/ikea";
 import { PRODUCTS, type CatalogEntry } from "@/lib/catalog";
@@ -13,29 +15,29 @@ import { useUserKey } from "@/lib/userKey";
 import { Dots } from "../guide/ui";
 import { IArrowRight, IClock, IClose, ISearch } from "../art/Icons";
 
-/** Tabs over the kinds of furniture. Kids and Outdoor cut across them, by keyword. */
-export const CATS: { id: string; label: string; kinds?: Kind[]; tag?: string }[] = [
-  { id: "all", label: "All" },
-  { id: "shelves", label: "Shelves", kinds: ["cube", "bookcase", "open", "wallshelf", "bookrow", "divider"] },
-  { id: "drawers", label: "Drawers", kinds: ["chest", "nightstand", "changing"] },
-  { id: "wardrobes", label: "Wardrobes", kinds: ["wardrobe", "sliding", "cornerrobe", "clothesrack"] },
+/** Tabs over the kinds of furniture. Kids and Outdoor cut across them, by keyword. Labels: home.catalog.cats.<id>. */
+type CatId = "all" | "shelves" | "drawers" | "wardrobes" | "storage" | "tables" | "desks" | "beds" | "seating" | "sofas" | "kids" | "outdoor";
+export const CATS: { id: CatId; kinds?: Kind[]; tag?: string }[] = [
+  { id: "all" },
+  { id: "shelves", kinds: ["cube", "bookcase", "open", "wallshelf", "bookrow", "divider"] },
+  { id: "drawers", kinds: ["chest", "nightstand", "changing"] },
+  { id: "wardrobes", kinds: ["wardrobe", "sliding", "cornerrobe", "clothesrack"] },
   {
     id: "storage",
-    label: "Cabinets",
     kinds: ["cabinet", "sideboard", "tv", "shoe", "shoerack", "wallcab", "kitchen", "cabrow", "slidecab", "mixed", "cornercab", "sinkcab", "appliance", "washstand"],
   },
-  { id: "tables", label: "Tables", kinds: ["dining", "coffee", "side", "bar", "console", "trolley", "dropleaf", "gateleg", "conftable"] },
-  { id: "desks", label: "Desks", kinds: ["desk", "cornerdesk"] },
-  { id: "beds", label: "Beds", kinds: ["bed", "daybed", "bunk", "loft", "cot"] },
-  { id: "seating", label: "Chairs", kinds: ["chair", "stool", "bench", "backbench", "office", "conference", "highchair", "junior", "lounge"] },
-  { id: "sofas", label: "Sofas", kinds: ["sofa", "armchair", "corner", "usofa", "section", "chaise", "swivel", "lounger"] },
-  { id: "kids", label: "Kids", kinds: ["kidstable", "kidschair", "junior", "highchair", "cot", "changing"], tag: "kids" },
-  { id: "outdoor", label: "Outdoor", tag: "outdoor" },
+  { id: "tables", kinds: ["dining", "coffee", "side", "bar", "console", "trolley", "dropleaf", "gateleg", "conftable"] },
+  { id: "desks", kinds: ["desk", "cornerdesk"] },
+  { id: "beds", kinds: ["bed", "daybed", "bunk", "loft", "cot"] },
+  { id: "seating", kinds: ["chair", "stool", "bench", "backbench", "office", "conference", "highchair", "junior", "lounge"] },
+  { id: "sofas", kinds: ["sofa", "armchair", "corner", "usofa", "section", "chaise", "swivel", "lounger"] },
+  { id: "kids", kinds: ["kidstable", "kidschair", "junior", "highchair", "cot", "changing"], tag: "kids" },
+  { id: "outdoor", tag: "outdoor" },
 ];
 
 // a kind no tab names yet still lands in the tab for its furniture type
 const LISTED = new Set(CATS.flatMap((c) => c.kinds ?? []));
-const BY_ARCH: Record<Archetype, string> = { shelf: "shelves", drawers: "drawers", cabinet: "storage", table: "tables", bed: "beds", seat: "seating", sofa: "sofas", custom: "storage" };
+const BY_ARCH: Record<Archetype, CatId> = { shelf: "shelves", drawers: "drawers", cabinet: "storage", table: "tables", bed: "beds", seat: "seating", sofa: "sofas", custom: "storage" };
 
 const inCat = (e: CatalogEntry, c: (typeof CATS)[number]) =>
   (!c.kinds && !c.tag) ||
@@ -47,11 +49,13 @@ const inCat = (e: CatalogEntry, c: (typeof CATS)[number]) =>
 const PAGE = 24;
 
 export function ProductCard({ e, i = 0 }: { e: CatalogEntry; i?: number }) {
+  const t = useTranslations("home.catalog");
+  const products = useProducts();
   return (
     <motion.div layout initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, scale: 0.97 }} transition={{ duration: 0.4, delay: Math.min(0.3, (i % 12) * 0.03), ease: [0.22, 1, 0.36, 1] }}>
       <Link href={`/build/${e.slug}`} className="pcard">
         <span className="pcard-art">
-          <Drawing name={e.slug} fallback={e.kind ? `kind-${e.kind}` : undefined} w={420} h={320} className="pcard-thumb" alt={`${e.name} line drawing`} eager={i < 6} />
+          <Drawing name={e.slug} fallback={e.kind ? `kind-${e.kind}` : undefined} w={420} h={320} className="pcard-thumb" alt={t("drawingAlt", { name: e.name })} eager={i < 6} />
         </span>
         <span className="pcard-text">
           <span className="pcard-top">
@@ -60,13 +64,13 @@ export function ProductCard({ e, i = 0 }: { e: CatalogEntry; i?: number }) {
               <IArrowRight size={17} />
             </span>
           </span>
-          <span className="pcard-variant">{e.variant}</span>
+          <span className="pcard-variant">{products.variant(e.slug, e.variant)}</span>
           <span className="pcard-meta">
             <span>
-              <IClock size={15} /> {e.minutes < 60 ? `${e.minutes} min` : `${Math.round(e.minutes / 6) / 10} h`}
+              <IClock size={15} /> {e.minutes < 60 ? t("minutes", { count: e.minutes }) : t("hours", { count: Math.round(e.minutes / 6) / 10 })}
             </span>
             <Dots value={e.difficulty} />
-            <span className="pcard-cat">{e.category}</span>
+            <span className="pcard-cat">{products.category(e.category)}</span>
           </span>
         </span>
       </Link>
@@ -79,7 +83,8 @@ export function ProductCard({ e, i = 0 }: { e: CatalogEntry; i?: number }) {
  * a page of cards at a time (each card's drawing renders only while it is on screen).
  */
 export function Catalog({ limit, search }: { limit?: number; search?: boolean }) {
-  const [cat, setCat] = useState("all");
+  const t = useTranslations("home.catalog");
+  const [cat, setCat] = useState<CatId>("all");
   const [q, setQ] = useState("");
   const [more, setMore] = useState({ view: "", n: PAGE });
   const [articles, setArticles] = useState(false);
@@ -128,9 +133,9 @@ export function Catalog({ limit, search }: { limit?: number; search?: boolean })
         {search && (
           <label className="cat-search">
             <ISearch size={20} />
-            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Name or article number" aria-label="Filter by name or article number" enterKeyHint="search" autoComplete="off" spellCheck={false} />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t("filterPlaceholder")} aria-label={t("filterLabel")} enterKeyHint="search" autoComplete="off" spellCheck={false} />
             {q && (
-              <button type="button" className="cat-clear" onClick={() => setQ("")} aria-label="Clear filter">
+              <button type="button" className="cat-clear" onClick={() => setQ("")} aria-label={t("clear")}>
                 <IClose size={16} />
               </button>
             )}
@@ -140,7 +145,7 @@ export function Catalog({ limit, search }: { limit?: number; search?: boolean })
           {CATS.map((c) => (
             <button key={c.id} role="tab" aria-selected={cat === c.id} className={"cat-tab" + (cat === c.id ? " on" : "")} onClick={() => setCat(c.id)}>
               {cat === c.id && <motion.i layoutId={"cat-bg" + (search ? "b" : "h")} className="cat-bg" transition={{ type: "spring", stiffness: 500, damping: 40 }} />}
-              <span>{c.label}</span>
+              <span>{t(`cats.${c.id}`)}</span>
               {counts && <small className="cat-n">{counts.get(c.id)}</small>}
             </button>
           ))}
@@ -156,14 +161,14 @@ export function Catalog({ limit, search }: { limit?: number; search?: boolean })
       {list.length === 0 && (
         <div className="empty">
           {no && !articles ? (
-            <p>Looking up that article number</p>
+            <p>{t("lookingUp")}</p>
           ) : no ? (
-            <p>No guide for that article number yet. Try the name on the box.</p>
+            <p>{t("noArticle")}</p>
           ) : (
             <>
-              <p>Nothing here matches &ldquo;{q.trim()}&rdquo;.</p>
+              <p>{t("noMatch", { query: q.trim() })}</p>
               <Link href={`/build/${slugify(q)}?q=${encodeURIComponent(q.trim())}`} className="empty-go">
-                Make a guide for {q.trim()} <IArrowRight size={16} />
+                {t("makeGuide", { query: q.trim() })} <IArrowRight size={16} />
               </Link>
             </>
           )}
@@ -172,11 +177,9 @@ export function Catalog({ limit, search }: { limit?: number; search?: boolean })
       {!limit && list.length > shown.length && (
         <div className="cat-more">
           <button type="button" className="cat-more-btn" onClick={() => setMore({ view, n: n + PAGE })}>
-            Show {Math.min(PAGE, list.length - shown.length)} more
+            {t("showMore", { count: Math.min(PAGE, list.length - shown.length) })}
           </button>
-          <span>
-            {shown.length} of {list.length}
-          </span>
+          <span>{t("shown", { shown: shown.length, total: list.length })}</span>
         </div>
       )}
     </div>

@@ -1116,6 +1116,23 @@
   font-weight: 600;
   color: var(--ink-3);
 }
+.stats dt {
+  hyphens: auto;
+}
+.stats dd.level {
+  display: flex;
+  align-items: center;
+  height: 1.2em;
+  width: fit-content;
+  cursor: help;
+}
+.stats dd.level .dots {
+  gap: 5px;
+}
+.stats dd.level .dots i {
+  width: 11px;
+  height: 11px;
+}
 .stats dd {
   margin: 4px 0 0;
   font-family: var(--display);
@@ -1188,7 +1205,11 @@
 .tcard {
   perspective: 900px;
 }
-/* both faces share one grid cell, so a card is as tall as its longer face and nothing spills */
+/* both faces share one grid cell, so a card is as tall as its longer face and nothing spills;
+   the card fills its row, so a long hidden back never makes it taller than its neighbour */
+.tcard {
+  display: flex;
+}
 .tcard-inner {
   position: relative;
   display: grid;

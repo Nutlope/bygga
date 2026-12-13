@@ -2,26 +2,13 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useId, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { IClose, IFeedback } from "../art/Icons";
 import { CheckDot } from "./ui";
 
-const TOPICS = [
-  { id: "looks", label: "Model looks off" },
-  { id: "size", label: "Wrong size" },
-  { id: "steps", label: "Steps unclear" },
-  { id: "bug", label: "Something broke" },
-  { id: "idea", label: "Idea" },
-] as const;
-type Topic = (typeof TOPICS)[number]["id"];
-
-const HINTS: Record<Topic | "none", string> = {
-  none: "What did you notice?",
-  looks: "What looks different from the real one?",
-  size: "Which size is off, and what does your box say?",
-  steps: "Which step lost you?",
-  bug: "What happened, and what did you expect?",
-  idea: "What would make this better?",
-};
+// each topic's label and hint are in the messages (feedback.topics and feedback.hints)
+const TOPICS = ["looks", "size", "steps", "bug", "idea"] as const;
+type Topic = (typeof TOPICS)[number];
 
 export interface FeedbackContext {
   slug: string;
@@ -37,6 +24,7 @@ export interface FeedbackContext {
  * sends a topic and a note, with the guide and step it was sent from, to /api/feedback.
  */
 export default function Feedback({ ctx, onOpen }: { ctx: FeedbackContext; onOpen?: (open: boolean) => void }) {
+  const t = useTranslations("feedback");
   const [open, setOpen] = useState(false);
   const wrap = useRef<HTMLDivElement>(null);
   const btn = useRef<HTMLButtonElement>(null);
@@ -59,9 +47,9 @@ export default function Feedback({ ctx, onOpen }: { ctx: FeedbackContext; onOpen
 
   return (
     <div className="fb" ref={wrap}>
-      <button ref={btn} className={"fb-btn" + (open ? " on" : "")} onClick={() => toggle(!open)} aria-expanded={open} aria-haspopup="dialog" aria-label="Give feedback">
+      <button ref={btn} className={"fb-btn" + (open ? " on" : "")} onClick={() => toggle(!open)} aria-expanded={open} aria-haspopup="dialog" aria-label={t("give")}>
         <IFeedback size={18} />
-        <span>Feedback</span>
+        <span>{t("button")}</span>
       </button>
       <AnimatePresence>{open && <Card ctx={ctx} onClose={() => toggle(false)} />}</AnimatePresence>
     </div>
@@ -75,6 +63,7 @@ function useSheet() {
 }
 
 function Card({ ctx, onClose }: { ctx: FeedbackContext; onClose: () => void }) {
+  const t = useTranslations("feedback");
   const [topic, setTopic] = useState<Topic | null>(null);
   const [note, setNote] = useState("");
   const [email, setEmail] = useState("");
@@ -119,7 +108,8 @@ function Card({ ctx, onClose }: { ctx: FeedbackContext; onClose: () => void }) {
   };
 
   const where = [ctx.name, ctx.variant].filter(Boolean).join(" ");
-  const at = ctx.step ? `Step ${ctx.step}` : { cover: "Overview", tools: "Tools", parts: "Parts", done: "Done" }[ctx.phase];
+  const phases = { cover: t("phase.cover"), tools: t("phase.tools"), parts: t("phase.parts"), done: t("phase.done") } as Record<string, string>;
+  const at = ctx.step ? t("step", { n: ctx.step }) : phases[ctx.phase];
 
   return (
     <>
@@ -144,14 +134,14 @@ function Card({ ctx, onClose }: { ctx: FeedbackContext; onClose: () => void }) {
           {state === "sent" ? (
             <motion.div key="sent" className="fb-sent" initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}>
               <CheckDot on size={40} />
-              <b>Thanks, it&apos;s with us.</b>
-              <span>We read every note, and fix the guides people flag first.</span>
+              <b>{t("sent")}</b>
+              <span>{t("sentNote")}</span>
             </motion.div>
           ) : (
             <motion.div key="form" className="fb-form" exit={{ opacity: 0, y: -4, transition: { duration: 0.12 } }}>
               <div className="fb-head">
-                <b id={title}>Send feedback</b>
-                <button className="icon-btn fb-x" onClick={onClose} aria-label="Close">
+                <b id={title}>{t("title")}</b>
+                <button className="icon-btn fb-x" onClick={onClose} aria-label={t("close")}>
                   <IClose size={18} />
                 </button>
               </div>
@@ -159,21 +149,21 @@ function Card({ ctx, onClose }: { ctx: FeedbackContext; onClose: () => void }) {
                 <span>{where}</span>
                 {at && <i>{at}</i>}
               </p>
-              <div className="fb-topics" role="radiogroup" aria-label="What is it about?">
-                {TOPICS.map((t) => (
-                  <button key={t.id} role="radio" aria-checked={topic === t.id} className={"fb-topic" + (topic === t.id ? " on" : "")} onClick={() => setTopic(topic === t.id ? null : t.id)}>
-                    {t.label}
+              <div className="fb-topics" role="radiogroup" aria-label={t("about")}>
+                {TOPICS.map((id) => (
+                  <button key={id} role="radio" aria-checked={topic === id} className={"fb-topic" + (topic === id ? " on" : "")} onClick={() => setTopic(topic === id ? null : id)}>
+                    {t(`topics.${id}`)}
                   </button>
                 ))}
               </div>
-              <textarea ref={text} className="fb-note" value={note} onChange={(e) => setNote(e.target.value.slice(0, 2000))} placeholder={HINTS[topic ?? "none"]} rows={4} aria-label="Your feedback" />
-              <input className="fb-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value.slice(0, 120))} placeholder="Email, if you'd like a reply (optional)" aria-label="Email (optional)" />
+              <textarea ref={text} className="fb-note" value={note} onChange={(e) => setNote(e.target.value.slice(0, 2000))} placeholder={t(`hints.${topic ?? "none"}`)} rows={4} aria-label={t("yours")} />
+              <input className="fb-email" type="email" inputMode="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value.slice(0, 120))} placeholder={t("email")} aria-label={t("emailLabel")} />
               <div className="fb-foot">
                 <span className={"fb-status" + (state === "failed" ? " bad" : "")} aria-live="polite">
-                  {state === "failed" ? "Couldn't send. Check your connection and try again." : "No account needed. We only see what you write here."}
+                  {state === "failed" ? t("failed") : t("privacy")}
                 </span>
                 <button className="btn primary fb-send" onClick={send} disabled={!ready}>
-                  {state === "sending" ? <span className="fb-spin" aria-label="Sending" /> : "Send"}
+                  {state === "sending" ? <span className="fb-spin" aria-label={t("sending")} /> : t("send")}
                 </button>
               </div>
             </motion.div>

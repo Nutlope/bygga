@@ -15,13 +15,19 @@
     "ikea:measure": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/ikea/measure.ts",
     "ikea:build": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/ikea/build.ts",
     "ikea:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/ikea/check.ts",
-    "families": "node scripts/families.mjs"
+    "families": "node scripts/families.mjs",
+    "i18n:check": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/check.ts",
+    "test": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs --test 'tests/**/*.test.ts'",
+    "prebuild": "npm test",
+    "i18n:products": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/products.ts",
+    "i18n:steps": "node --experimental-transform-types --no-warnings --import ./scripts/voice/register.mjs scripts/i18n/steps.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
     "lucide-react": "1.54.0",
     "motion": "^14.4.0",
     "next": "16.4.2",
+    "next-intl": "^4.17.2",
     "react": "19.3.0",
     "react-dom": "19.3.0",
     "server-only": "^0.0.1",

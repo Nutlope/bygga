@@ -1,0 +1,92 @@
+{
+  "page": {
+    "poweredBy": "Powered by <b>Together AI</b>",
+    "title": "IKEA-Möbel aufbauen,<br></br>Schritt für Schritt.",
+    "lead": "Gib den Namen vom Karton ein. Jeder Schritt läuft in 3D und wird auf Englisch vorgelesen, mit den Teilen, Schrauben und Werkzeugen, die er braucht.",
+    "try": "Probier",
+    "scan": "Nicht von IKEA? <u>Scanne die Papieranleitung</u>",
+    "howTitle": "So funktioniert’s",
+    "how1Title": "Namen eingeben",
+    "how1Text": "Das ist das große Wort auf dem Etikett am Karton, zum Beispiel KALLAX, oder die Nummer darunter, zum Beispiel 802.758.87. Oder mach einfach ein Foto davon.",
+    "how2Title": "Werkzeug und Teile prüfen",
+    "how2Text": "Ein Tipp, wenn alles da ist. Fehlt ein Teil? Wir sagen dir, was du tun kannst.",
+    "how3Title": "Jedem Schritt folgen",
+    "how3Text": "Jeder Schritt läuft in 3D, jede Schraube siehst du ganz nah. Zieh mit dem Finger, um jede Seite zu sehen.",
+    "popular": "Beliebte Aufbauten",
+    "allProducts": "Alle {count, number} Produkte"
+  },
+  "search": {
+    "reading": "Dein Foto wird gelesen",
+    "tryExample": "Probier {example}",
+    "placeholder": "Produktname",
+    "inputLabel": "Produktname von deinem Karton",
+    "photoLabel": "Mit einem Foto vom Kartonetikett suchen",
+    "photoTitle": "Kartonetikett fotografieren",
+    "goLabel": "Montageschritte finden",
+    "found": "{name} gefunden",
+    "foundVariant": "{name} gefunden, {variant}",
+    "noName": "Kein Name erkannt. Versuch ein näheres Foto vom Etikett.",
+    "photoFailed": "Das Foto konnte nicht gelesen werden. Versuch es nochmal oder tippe den Namen ein.",
+    "keySaved": "Key gespeichert. Tippe auf die Kamera, um das Etikett zu fotografieren.",
+    "find": "„{query}“ finden",
+    "aiHint": "Together AI erstellt die Schritte",
+    "pickHint": "Wähle aus, wie es aussieht, den Rest machen wir",
+    "minutes": "{count} Min."
+  },
+  "hero": {
+    "caption": "{variant}, {count, plural, one {# Schritt} other {# Schritte}}",
+    "build": "Das aufbauen",
+    "tabs": "Wähle ein Produkt zum Zuschauen"
+  },
+  "resume": {
+    "continue": "{name} weiterbauen",
+    "where": "Du warst bei {where}",
+    "step": "Schritt {step} von {total}",
+    "parts": "der Teileprüfung",
+    "tools": "der Werkzeugprüfung"
+  },
+  "catalog": {
+    "cats": {
+      "all": "Alle",
+      "shelves": "Regale",
+      "drawers": "Kommoden",
+      "wardrobes": "Kleiderschränke",
+      "storage": "Schränke",
+      "tables": "Tische",
+      "desks": "Schreibtische",
+      "beds": "Betten",
+      "seating": "Stühle",
+      "sofas": "Sofas",
+      "kids": "Kinder",
+      "outdoor": "Outdoor"
+    },
+    "minutes": "{count} Min.",
+    "hours": "{count, number} Std.",
+    "drawingAlt": "Strichzeichnung von {name}",
+    "filterPlaceholder": "Name oder Artikelnummer",
+    "filterLabel": "Nach Name oder Artikelnummer filtern",
+    "clear": "Filter löschen",
+    "lookingUp": "Artikelnummer wird gesucht",
+    "noArticle": "Für diese Artikelnummer gibt es noch keine Anleitung. Versuch den Namen vom Karton.",
+    "noMatch": "Nichts passt zu „{query}“.",
+    "makeGuide": "Anleitung für {query} erstellen",
+    "showMore": "{count} weitere zeigen",
+    "shown": "{shown} von {total}"
+  },
+  "compare": {
+    "title": "Die Papieranleitung, erklärt",
+    "sub": "Ein KALLAX-Schritt im Stil der Papieranleitung nachgezeichnet, neben demselben Schritt auf Bygga.",
+    "paper": "Papieranleitung",
+    "bygga": "Auf Bygga",
+    "q1": "„Zwei von welchem Teil?“",
+    "a1": "Jedes Teil hat einen Buchstaben und eine Anzahl.",
+    "q2": "„Wie herum?“",
+    "a2": "Dreh den Schritt, um jede Seite zu sehen.",
+    "q3": "„Wie tief einschlagen?“",
+    "a3": "Eine Nahaufnahme zeigt, wie weit es hineingeht.",
+    "products": "{count, number} IKEA-Produkte",
+    "voice": "Auf Englisch vorgelesen, freihändig",
+    "free": "Kostenlos, ohne Konto",
+    "cta": "Mit KALLAX ausprobieren"
+  }
+}

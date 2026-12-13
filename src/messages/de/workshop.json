@@ -1,0 +1,53 @@
+{
+  "meta": "Deine Werkstatt | Bygga",
+  "title": "Deine Werkstatt",
+  "lead": "Alles, was du gebaut hast, nebeneinander und maßstabsgetreu.",
+  "time": {
+    "minutes": "{m} Min.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m} Min."
+  },
+  "stats": {
+    "built": "Gebaut",
+    "time": "Zeit",
+    "panels": "Platten",
+    "fittings": "Beschläge"
+  },
+  "firstHere": "Hier steht bald dein erstes fertiges Möbel.",
+  "going": "Noch im Aufbau",
+  "built": "Gebaut",
+  "showroom": "Alles, was du gebaut hast, maßstabsgetreu",
+  "person": "Du, etwa 175 cm",
+  "size": "{w} × {h} cm",
+  "status": {
+    "last": "Beim letzten Schritt",
+    "step": "Schritt {step} von {total}",
+    "parts": "Teile prüfen",
+    "tools": "Werkzeug prüfen"
+  },
+  "continue": "Weiter",
+  "remove": "{name} entfernen",
+  "removeTitle": "Entfernen",
+  "starters": {
+    "first": "{time}, ideal für den Anfang",
+    "other": "{category}, {time}"
+  },
+  "empty": {
+    "floor": "Noch nichts hier",
+    "title": "Hier stehen bald deine fertigen Möbel",
+    "text": "Nebeneinander und maßstabsgetreu, neben einer Person zum Größenvergleich. Such dir zuerst etwas zum Aufbauen aus.",
+    "browse": "Oder alle Anleitungen durchstöbern"
+  },
+  "badges": {
+    "title": "Abzeichen",
+    "count": "{n} von {total}",
+    "first": { "name": "Erster Aufbau", "hint": "Bau irgendetwas fertig" },
+    "drawers": { "name": "Schubladenflüsterer", "hint": "Bau etwas mit Schubladen" },
+    "anchor": { "name": "Sicher ist sicher", "hint": "Befestige ein Möbel an der Wand" },
+    "team": { "name": "Teamplayer", "hint": "Schließ einen Aufbau zu zweit ab" },
+    "fast": { "name": "Flinke Hände", "hint": "Sei schneller als die übliche Zeit" },
+    "bed": { "name": "Süße Träume", "hint": "Bau ein Bett" },
+    "books": { "name": "Bücherwurm", "hint": "Bau ein Bücherregal oder Regal" },
+    "five": { "name": "Stammgast", "hint": "Bau fünf Möbel fertig" }
+  }
+}

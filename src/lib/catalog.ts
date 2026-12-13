@@ -498,17 +498,23 @@ export function catalogSpec(slug: string): ProductSpec | null {
   return toSpec(e);
 }
 
-/** One way of naming sizes per family: grids as columns × rows, shelves and cabinets as width × height (and depth when two share those). */
-function sizeLabel(x: Entry, same: Entry[]) {
+/** One way of naming sizes per family: grids as columns × rows, shelves and cabinets as width × height (the page adds the depth when two share those). */
+function sizeLabel(x: Entry) {
   const head = x.variant.split(",")[0];
   if (x.shelf?.style === "grid" && x.shelf.cols && x.shelf.rows) return `${head}, ${x.shelf.cols} × ${x.shelf.rows}`;
   // a corner cabinet or wardrobe goes by IKEA's own measure, leg by leg
   if (x.cabinet?.corner || x.kind === "cornerrobe") return x.variant;
   if ((x.archetype === "shelf" || x.archetype === "cabinet") && /\d+ × \d+/.test(x.variant)) {
-    const twin = same.some((o) => o !== x && o.size.w === x.size.w && o.size.h === x.size.h);
-    return `${head}, ${x.size.w} × ${x.size.h} cm${twin ? `, ${x.size.d} deep` : ""}`;
+    return `${head}, ${x.size.w} × ${x.size.h} cm`;
   }
   return x.variant;
+}
+
+/** A shelf or cabinet that shares its width and height with another one in the family, so only the depth tells them apart. */
+function twin(x: Entry, same: Entry[]) {
+  if ((x.archetype !== "shelf" && x.archetype !== "cabinet") || x.cabinet?.corner || x.kind === "cornerrobe") return false;
+  if (x.shelf?.style === "grid" && x.shelf.cols && x.shelf.rows) return false;
+  return /\d+ × \d+/.test(x.variant) && same.some((o) => o !== x && o.size.w === x.size.w && o.size.h === x.size.h);
 }
 
 export function toSpec(e: Entry): ProductSpec {
@@ -525,8 +531,8 @@ export function toSpec(e: Entry): ProductSpec {
   // smallest first, and a cube grid always reads as columns × rows, like the labels on the box
   const variants = [...same]
     .sort((a, b) => a.size.w * a.size.h - b.size.w * b.size.h || a.size.d - b.size.d)
-    .map((x) => ({ label: sizeLabel(x, same), slug: x.slug }))
-    .filter((v, i, all) => all.findIndex((o) => o.label === v.label) === i || v.slug === e.slug);
+    .map((x) => ({ label: sizeLabel(x), slug: x.slug, depth: twin(x, same) ? x.size.d : undefined }))
+    .filter((v, i, all) => all.findIndex((o) => o.label === v.label && o.depth === v.depth) === i || v.slug === e.slug);
   const seen = new Set<string>([e.category]);
   const siblings: { label: string; slug: string }[] = [];
   for (const x of kin) {

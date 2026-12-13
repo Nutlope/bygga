@@ -1,0 +1,39 @@
+{
+  "meta": "Privacy and terms | Bygga",
+  "description": "What Bygga keeps, what it sends where, and the terms for using the guides.",
+  "title": "Privacy and terms",
+  "lead": "Short version: no accounts, no cookies, no ads, and nothing sold. Here is exactly what goes where. Last updated October 27, 2026.",
+  "device": {
+    "title": "On your device",
+    "progress": "Your build progress, which step you are on, and settings like the voice, saved in your browser's local storage.",
+    "key": "Your own Together AI key, if you add one. Every AI feature runs on it, so it is sent with those requests and used for them only. It is never stored or logged on our side.",
+    "offline": "Guides and voice clips you have opened, kept by the browser so they work offline.",
+    "clear": "Clearing this site's data in your browser deletes all of it."
+  },
+  "server": {
+    "title": "What reaches our server",
+    "search": "The product name you search for, to find or draft its guide.",
+    "photos": "Questions and photos you send from the help panel, and photos of a box label you search with. Photos are resized in your browser first, which also removes location data.",
+    "voice": "The text of a voice line that has no recording yet, to record it.",
+    "mic": "While the voice is on, short bits of sound from your mic each time someone talks, so it can hear you say “next”. They are turned into text, and Bygga keeps neither.",
+    "feedback": "Feedback you send, from the Feedback button or “This step doesn't match my box”: what you write, the product and step you were on, and your browser and device type (“Safari on iPhone”). An email address goes with it only if you type one, so we can reply. It's kept in our feedback database until we've dealt with it.",
+    "ip": "Your IP address, held in memory for a few minutes to stop abuse, then dropped."
+  },
+  "others": {
+    "title": "Who else sees it",
+    "together": "<b>Together AI</b> (United States) turns searches, questions and photos into answers, records voice lines, and turns what the mic hears into text, all on your own key. See their <a>privacy policy</a>.",
+    "vercel": "<b>Vercel</b> hosts the site and counts visits without cookies: the page, the referring site, your country or city, and your browser. See their <a>analytics privacy notes</a>.",
+    "plausible": "<b>Plausible</b> (European Union) also counts visits without cookies or personal data: the page, the referring site, your country and your browser. See their <a>data policy</a>.",
+    "upstash": "<b>Upstash</b> stores the feedback you send, in a database run for us through Vercel. See their <a>privacy policy</a>."
+  },
+  "terms": {
+    "title": "Terms of use",
+    "free": "Bygga is free and comes as it is, with no warranty. The guides are generated drawings, not IKEA's instructions, and some are drafted by AI. Always check each step against the paper manual in the box.",
+    "risk": "You build at your own risk. Take care with heavy parts and get a second person when a step says so. Fix tall furniture to the wall with the fittings that come with it.",
+    "ikea": "Bygga is an independent, unofficial project. It is not affiliated with, sponsored or endorsed by Inter IKEA Systems B.V. or any IKEA company. IKEA and IKEA product names are trademarks of their owners, used here only to say which product a guide is for."
+  },
+  "questions": {
+    "title": "Questions",
+    "text": "Open an issue on <a>GitHub</a> and we'll answer there."
+  }
+}

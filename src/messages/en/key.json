@@ -1,0 +1,68 @@
+{
+  "close": "Close",
+  "sub": "Bygga's AI runs on your own Together AI key.",
+  "features": {
+    "next": {
+      "b": "Say “next”",
+      "rest": "and it moves on. Your hands stay on the build."
+    },
+    "ask": {
+      "b": "Ask when you're stuck,",
+      "rest": "out loud or typed, and hear the answer."
+    },
+    "see": {
+      "b": "See the exact part",
+      "rest": "it means, drawn from your guide."
+    },
+    "photo": {
+      "b": "Snap the box label",
+      "rest": "to find its guide."
+    },
+    "draft": {
+      "b": "Steps for any product,",
+      "rest": "even ones we don't have yet."
+    }
+  },
+  "why": {
+    "voice": {
+      "title": "Go hands-free",
+      "bubble": "Next!"
+    },
+    "ask": {
+      "title": "Ask about any step",
+      "bubble": "Which one?"
+    },
+    "photo": {
+      "title": "Search with a photo",
+      "bubble": "Found it"
+    },
+    "draft": {
+      "title": "Steps for any product",
+      "titleNamed": "Steps for {name}",
+      "bubble": "How?"
+    },
+    "key": {
+      "title": "Your Together AI key",
+      "bubble": "Hi!"
+    }
+  },
+  "creditOut": "<b>Your Together credit ran out.</b><a>Add credit</a> and it picks up where it left off.",
+  "cost": "<b>About a cent a build.</b> A few cents if the room is busy. $5 of credit lasts 100+ builds.",
+  "saved": "Key saved",
+  "ending": "Ending in {last}",
+  "change": "Change",
+  "remove": "Remove",
+  "placeholder": "Paste your key",
+  "inputLabel": "Together AI API key",
+  "savedShort": "Saved",
+  "checking": "Checking",
+  "save": "Save",
+  "help": {
+    "bad": "Together didn't accept that key. Copy it again from your Together dashboard.",
+    "busy": "That's a lot of tries. Wait a few minutes, then paste it again.",
+    "turnedAway": "Together turned your saved key away. Paste a new one."
+  },
+  "noKey": "No key yet?",
+  "makeOne": "Make one at together.ai",
+  "safe": "Stays in this browser. Bygga never stores it."
+}
