@@ -5,6 +5,7 @@ import { usePlanText } from "./planText";
 import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { useMinutes } from "@/i18n/useMinutes";
+import { useDay } from "@/i18n/useDay";
 import { spellOut } from "@/lib/shorthand";
 import type { Plan } from "@/lib/types";
 import { buildMinutes, type Progress } from "@/lib/store";
@@ -39,6 +40,7 @@ export default function CoverPanel({
   const tg = useTranslations("guide");
   const tc = useTranslations("catalog.tools");
   const format = useFormatter();
+  const day = useDay();
   const locale = useLocale();
   const products = useProducts();
   const text = usePlanText();
@@ -57,7 +59,7 @@ export default function CoverPanel({
           {built && (
             <p className="built-pill">
               <ICheck size={15} strokeWidth={2.6} />
-              {tr("built", { date: format.dateTime(new Date(built.at), { day: "numeric", month: "short" }) })}
+              {tr("built", { date: day(built.at) })}
               {(() => {
                 const m = buildMinutes(built.ms, built.full, s.minutes);
                 return m ? tr("builtIn", { time: fmtMin(m) }) : "";

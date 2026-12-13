@@ -4,7 +4,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useProducts } from "@/i18n/useProducts";
 import { Link } from "@/i18n/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { useFormatter, useTranslations } from "next-intl";
+import { useTranslations } from "next-intl";
+import { useDay } from "@/i18n/useDay";
 import { catalogSpec } from "@/lib/catalog";
 import { buildPlan } from "@/lib/plan";
 import { totals } from "@/lib/plan/contents";
@@ -299,7 +300,7 @@ function GoingRow({ r, onRemove }: { r: Row; onRemove: () => void }) {
 function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
   const t = useTranslations("workshop");
   const products = useProducts();
-  const format = useFormatter();
+  const day = useDay();
   const p = r.p;
   const when = new Date(p.builtAt ?? p.doneAt ?? p.updatedAt);
   const spent = spentOf(r);
@@ -312,7 +313,7 @@ function BuiltCard({ r, onRemove }: { r: Row; onRemove: () => void }) {
           <span>{products.variant(p.slug, r.spec.variant)}</span>
           <span className="built-meta">
             <span>
-              <ICheck size={14} strokeWidth={2.4} /> {format.dateTime(when, { day: "numeric", month: "short" })}
+              <ICheck size={14} strokeWidth={2.4} /> {day(when)}
             </span>
             {spent && (
               <span>

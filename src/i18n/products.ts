@@ -44,6 +44,8 @@ export function localLabel(locale: Locale, slug: string, label: string) {
   const e = catalogEntry(slug);
   const own = names(locale)?.variants.get(slug);
   if (!e || !own) return label;
+  // a label that is the whole variant (beds, sofas, corner units) takes the whole name, or its English tail would stay
+  if (label === e.variant) return own;
   const from = head(e.variant);
   return label.startsWith(from) ? head(own) + label.slice(from.length) : label;
 }
