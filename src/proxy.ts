@@ -19,5 +19,5 @@ export default function proxy(req: NextRequest) {
 
 export const config = {
   // pages only: not the API, Next's own files, the voice clips, the proxied analytics or anything with an extension
-  matcher: ["/((?!api|_next|_vercel|voice|pl|dev/og/list|.*\\..*).*)"],
+  matcher: ["/((?!api|_next|_vercel|voice|pl|.*\\..*).*)"],
 };
