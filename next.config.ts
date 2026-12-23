@@ -34,6 +34,9 @@ const nextConfig: NextConfig = {
   // AGENTS.md is ours (it keeps the same advice, without the dashes the managed block brings)
   agentRules: false,
   cacheComponents: true,
+  experimental: {
+    agentUpgrade: "security",
+  },
   partialPrefetching: true,
   // the share cards read their fonts and drawings from disk
   outputFileTracingIncludes: {
