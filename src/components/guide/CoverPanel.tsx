@@ -192,6 +192,9 @@ export default function CoverPanel({
           <Link className="official" href={`/build/${s.slug}/print`}>
             <IPrint size={15} /> Print this guide
           </Link>
+          <Link className="official" href={`/build/${s.slug}/pack`}>
+            <IBox size={15} /> Taking it apart? Pack it right
+          </Link>
         </div>
         <p className="cover-note">Not affiliated with IKEA. Check each step against the paper manual in the box.</p>
       </div>

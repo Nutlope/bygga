@@ -3843,3 +3843,156 @@ button.pic:disabled {
     margin-top: 14px;
   }
 }
+
+/* ================= take it apart and pack it ================= */
+.pack-doc {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 0 16px 64px;
+}
+.pack-screen {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: min(720px, 100%);
+}
+.pack-card {
+  padding: 24px;
+  background: var(--paper);
+  border-radius: 14px;
+  box-shadow: var(--shadow-1);
+}
+.pack-card h1 {
+  margin: 0 0 8px;
+  font-size: 32px;
+}
+.pack-card h2 {
+  margin: 20px 0 8px;
+  font-size: 18px;
+}
+.pack-lead,
+.pack-hint {
+  margin: 0 0 8px;
+  color: var(--ink-2);
+}
+.pack-hint {
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.pack-ready,
+.pack-marks,
+.pack-hw,
+.pack-bags {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-ready li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pack-marks li,
+.pack-bags li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pack-marks em,
+.pack-bags em,
+.pack-hw em {
+  margin-left: auto;
+  font-style: normal;
+  color: var(--ink-3);
+}
+.pack-bags li.full b {
+  text-decoration: underline;
+}
+.pack-step-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.pack-step-head h3 {
+  margin: 0;
+  font-size: 20px;
+}
+.pack-step .ps-art {
+  display: block;
+  margin: 12px 0;
+}
+.pack-hw label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 56px;
+  padding: 8px 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  cursor: pointer;
+}
+.pack-hw label.on {
+  background: var(--line);
+  color: var(--ink-3);
+}
+.pack-hw input {
+  width: 24px;
+  height: 24px;
+  accent-color: var(--ink);
+}
+.pack-labels {
+  display: none;
+}
+.pack-label-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6mm;
+  margin-bottom: 8mm;
+}
+.pack-label {
+  padding: 4mm;
+  border: 1px dashed var(--ink-3);
+  border-radius: 3mm;
+  break-inside: avoid;
+}
+.pack-label h4 {
+  margin: 0;
+  font-size: 18pt;
+}
+.pack-label ul {
+  margin: 2mm 0;
+  padding: 0;
+  list-style: none;
+}
+.pack-label .pl-name,
+.pack-label .pl-use {
+  margin: 0;
+  font-size: 9pt;
+  color: var(--ink-2);
+}
+.pack-tape-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3mm;
+}
+.pack-tape {
+  padding: 2mm 3mm;
+  border: 1px dashed var(--ink-3);
+  font-size: 9pt;
+}
+.pack-tape b {
+  font-size: 14pt;
+}
+@media print {
+  .pack-screen {
+    display: none;
+  }
+  .pack-labels {
+    display: flex;
+  }
+}
